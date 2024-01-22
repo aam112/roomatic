@@ -15,8 +15,8 @@ class App
   end
 
   def self.handle_get(request)
-    # You will create an instance of UrlParser here and then provide it to the DramaResponse object below
-    response_body = DramaResponse.new(request).response_body
+    url_parser = UrlParser.new(request)
+    response_body = DramaResponse.new(request, url_parser).response_body
     page_response = "<html><body>#{response_body}</body></html>"
     status  = 200
     headers = { "Content-Type" => "text/html" }

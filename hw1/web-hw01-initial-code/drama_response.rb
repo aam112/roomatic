@@ -2,7 +2,7 @@ class DramaResponse
 
   attr_accessor :request, :url_parser
 
-  def initialize(request)
+  def initialize(request, url_parser)
     @request = request
     @url_parser = url_parser
   end
@@ -25,6 +25,14 @@ class DramaResponse
       DramaViews.drama_index(filtered_dramas)
     elsif url_parser.drama_path?
       # Your code here
+      drama_id = url_parser.drama_id.to_i
+      drama = Drama.find(drama_id)
+      if drama
+        episodes = Episode.episodes_for_drama(drama_id).sort_by(&:number)
+        return DramaViews.drama_show(drama, episodes)
+      else
+        return DramaViews.error_404
+      end
     else
       DramaViews.error_404
     end
