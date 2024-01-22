@@ -19,7 +19,11 @@ class Drama
       Drama.new(6, "Suits", "English", 11)
     ]
 
-  def self.all
+    def self.find(id)
+    @@database.find { |d| d.id == id }
+  end
+  
+    def self.all
     @@database
   end
 

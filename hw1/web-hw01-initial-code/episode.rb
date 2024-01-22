@@ -25,7 +25,6 @@ class Episode
    end
   
    def self.episodes_for_drama(drama_id)
-    # Your code here
     @@database.select { |episode| episode.drama_id == drama_id }
     end
 

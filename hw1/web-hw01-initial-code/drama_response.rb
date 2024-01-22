@@ -24,15 +24,9 @@ class DramaResponse
       filtered_dramas = Drama.filtered_list(request.params['language'])
       DramaViews.drama_index(filtered_dramas)
     elsif url_parser.drama_path?
-      # Your code here
-      drama_id = url_parser.drama_id.to_i
-      drama = Drama.find(drama_id)
-      if drama
-        episodes = Episode.episodes_for_drama(drama_id).sort_by(&:number)
-        return DramaViews.drama_show(drama, episodes)
-      else
-        return DramaViews.error_404
-      end
+      drama = Drama.find(url_parser.drama_id.to_i)
+      episodes = Episode.episodes_for_drama(url_parser.drama_id.to_i).sort_by(&:number)
+      return DramaViews.drama_show(drama, episodes)
     else
       DramaViews.error_404
     end

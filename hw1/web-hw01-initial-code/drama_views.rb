@@ -10,7 +10,6 @@ class DramaViews
   end
 
   def self.drama_show(drama, episodes)
-    # Your code here
     html = "<h2>#{drama.name}</h2>"
     
     if episodes.empty?
@@ -18,14 +17,12 @@ class DramaViews
     else
       html << "<ul>"
       episodes.each do |episode|
-        html << "<li>Episode #{episode.number}: #{episode.name}</li>"
+        html << "<li> #{episode.name}</li>"
       end
       html << "</ul>"
     end
 
     html << "<a href='/dramas'>Back to Dramas</a>"
-    html
-    "<p>This page should be displaying an individual drama and its episodes!</p>"
   end
   
   def self.home
