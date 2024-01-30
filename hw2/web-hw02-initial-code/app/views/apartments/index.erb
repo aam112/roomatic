@@ -1,1 +1,8 @@
-You're going to have some code here.
+<h1>Apartments</h1>
+<a href='apartments/new'>Create a new Apartment</a>
+<p><strong>My list of apartments will go here.</strong></p>
+<ul>
+  <% @apartments.each do |apartment| %>
+    <li><a href='apartments/<%= apartment.id %>'><%= apartment.street_address %></a></li>
+  <% end %>
+</ul>

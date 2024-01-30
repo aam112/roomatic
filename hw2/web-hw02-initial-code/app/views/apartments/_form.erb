@@ -1,0 +1,26 @@
+<p>
+  <label>Street Adress:</label>
+  <input type='text' name='apartment[street_address]' value='<%= @apartment.street_address %>'>
+</p>
+<p>
+  <label>City:</label>
+  <select name='apartment[city]'>
+    <% Apartment.all_cities.each do |city| %>
+      <option value="<%= city %>" <%= 'selected' if @apartment.city == city %>>
+        <%= city %>
+      </option>
+    <% end %>
+  </select>
+</p>
+<p>
+    <label>Bedrooms:</label>
+    <input type="number" name="apartment[bedrooms]" value="<%= @apartment.bedrooms %>" min="1">
+</p>
+<p>
+    <label>Rent:</label>
+    <input type="number" name="apartment[rent]" value="<%= @apartment.rent %>" min="1">
+</p>
+<p>
+  <label>Description:</label>
+  <input type='text' name='apartment[description]' value='<%= @apartment.description %>'>
+</p>

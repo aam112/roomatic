@@ -1,7 +1,7 @@
 class ApartmentsController < ApplicationController
 #NEW
 get '/apartments/new' do
-  @apartmenta = Apartment.new()
+  @apartment = Apartment.new()
   erb :'apartments/new'
 end
 
@@ -19,7 +19,7 @@ end
 
 #INDEX
 get '/apartments' do
-  @apartment = Apartment.filtered_list(params[:language])
+  @apartments = Apartment.all()
   erb :'apartments/index'
 end
 
@@ -28,9 +28,9 @@ get '/apartments/:id/edit' do
   @apartment = Apartment.find(params[:id].to_i)
   erb :'apartments/edit'
 end
-
+  
 #UPDATE
-patch '/dramas/:id' do
+patch '/apartments/:id' do
   @apartment = Apartment.find(params[:id].to_i)
   @apartment.update(params[:apartment])
   redirect "/apartments/#{@apartment.id}"

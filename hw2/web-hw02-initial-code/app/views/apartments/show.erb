@@ -1,0 +1,16 @@
+<h1><%= @apartment.street_address %></h1>
+
+<p><a href='/apartments/<%= @apartment.id %>/edit'>Edit</a> | <a href='/apartments'>Back to List</a></p>
+
+<h3>Details</h3>
+<ul>
+    <li><strong>City:</strong> <%= @apartment.city %></li>
+    <li><strong>Bedrooms:</strong> <%= @apartment.bedrooms %></li>
+    <li><strong>Rent:</strong> <%= @apartment.rent %></li>
+    <li><strong>Description:</strong> <%= @apartment.description %></li>
+</ul>
+
+<form action='/apartments/<%= @apartment.id %>' method='post'>
+<input type='hidden' name='_method' value='delete'>
+<input type='submit' value='Delete Apartment'>
+</form>
