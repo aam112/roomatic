@@ -1,0 +1,1286 @@
+  [1m[35m (303.5ms)[0m  [1m[35mCREATE DATABASE "roommatic_aam112_development" ENCODING = 'unicode'[0m
+  [1m[35m (109.4ms)[0m  [1m[35mCREATE DATABASE "roommatic_aam112_test" ENCODING = 'unicode'[0m
+Started GET "/" for ::1 at 2024-01-30 14:35:57 -0500
+  [1m[35m (36.5ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  
+ActiveRecord::PendingMigrationError (
+
+Migrations are pending. To resolve this issue, run:
+
+        bin/rails db:migrate
+
+You have 1 pending migration:
+
+db/migrate/20240130193426_create_cities.rb
+
+
+):
+  
+activerecord (7.1.3) lib/active_record/migration.rb:755:in `check_pending_migrations'
+activerecord (7.1.3) lib/active_record/migration.rb:644:in `block (2 levels) in call'
+activesupport (7.1.3) lib/active_support/file_update_checker.rb:85:in `execute'
+activerecord (7.1.3) lib/active_record/migration.rb:649:in `block in call'
+activerecord (7.1.3) lib/active_record/migration.rb:641:in `synchronize'
+activerecord (7.1.3) lib/active_record/migration.rb:641:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.3) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.3) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `block in tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `tagged'
+activesupport (7.1.3) lib/active_support/broadcast_logger.rb:240:in `method_missing'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `call'
+sprockets-rails (3.4.2) lib/sprockets/rails/quiet_assets.rb:13:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.0.8) lib/rack/method_override.rb:28:in `call'
+rack (3.0.8) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.3) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.0.8) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.3) lib/rails/engine.rb:536:in `call'
+puma (6.4.2) lib/puma/configuration.rb:272:in `call'
+puma (6.4.2) lib/puma/request.rb:100:in `block in handle_request'
+puma (6.4.2) lib/puma/thread_pool.rb:378:in `with_force_shutdown'
+puma (6.4.2) lib/puma/request.rb:99:in `handle_request'
+puma (6.4.2) lib/puma/server.rb:464:in `process_client'
+puma (6.4.2) lib/puma/server.rb:245:in `block in run'
+puma (6.4.2) lib/puma/thread_pool.rb:155:in `block in spawn_thread'
+  [1m[35m (2.6ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (5.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (5.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2024-01-30 19:36:15.459815', '2024-01-30 19:36:15.459818') RETURNING "key"[0m
+Migrating to CreateCities (20240130193426)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (11.3ms)[0m  [1m[35mCREATE TABLE "cities" ("id" bigserial primary key, "name" character varying NOT NULL, "state" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Create (1.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20240130193426') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (1.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2024-01-30 14:36:38 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.7ms | Allocations: 358)
+Completed 200 OK in 17ms (Views: 3.9ms | ActiveRecord: 0.0ms | Allocations: 4560)
+
+
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to CreateNeighborhoods (20240130193707)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (13.0ms)[0m  [1m[35mCREATE TABLE "neighborhoods" ("id" bigserial primary key, "name" character varying NOT NULL, "city_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_81a381ff87"
+FOREIGN KEY ("city_id")
+  REFERENCES "cities" ("id")
+)[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE INDEX "index_neighborhoods_on_city_id" ON "neighborhoods" ("city_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20240130193707') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2024-01-30 14:38:11 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 1.0ms | Allocations: 358)
+Completed 200 OK in 9ms (Views: 3.7ms | ActiveRecord: 0.0ms | Allocations: 3964)
+
+
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to CreateApartments (20240130194054)
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(8338782850000184295)[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to CreateApartments (20240130194054)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (5.9ms)[0m  [1m[35mCREATE TABLE "apartments" ("id" bigserial primary key, "street_address" character varying NOT NULL, "bedrooms" integer, "rent" decimal, "notes" text, "neighborhood_id" bigint NOT NULL, "city_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_6395c2e35f"
+FOREIGN KEY ("neighborhood_id")
+  REFERENCES "neighborhoods" ("id")
+, CONSTRAINT "fk_rails_b50d77c703"
+FOREIGN KEY ("city_id")
+  REFERENCES "cities" ("id")
+)[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE INDEX "index_apartments_on_neighborhood_id" ON "apartments" ("neighborhood_id")[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_apartments_on_city_id" ON "apartments" ("city_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20240130194054') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2024-01-30 14:42:30 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.6ms | Allocations: 358)
+Completed 200 OK in 10ms (Views: 3.6ms | ActiveRecord: 0.0ms | Allocations: 3967)
+
+
+Started GET "/Apartments" for ::1 at 2024-01-30 14:42:39 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Apartments"):
+  
+Started GET "/Neighborhoods" for ::1 at 2024-01-30 14:42:57 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Neighborhoods"):
+  
+Started GET "/Neighborhood" for ::1 at 2024-01-30 14:43:18 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Neighborhood"):
+  
+Started GET "/City" for ::1 at 2024-01-30 14:43:39 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/City"):
+  
+Started GET "/City" for ::1 at 2024-01-30 14:43:44 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/City"):
+  
+Started GET "/Cities" for ::1 at 2024-01-30 14:43:48 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Cities"):
+  
+Started GET "/Cities" for ::1 at 2024-01-31 15:10:48 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Cities"):
+  
+Started GET "/City" for ::1 at 2024-01-31 21:41:15 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/City"):
+  
+Started GET "/Neighborhood" for ::1 at 2024-01-31 21:41:17 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Neighborhood"):
+  
+Started GET "/Neighborhoods" for ::1 at 2024-01-31 21:41:18 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Neighborhoods"):
+  
+Started GET "/Apartments" for ::1 at 2024-01-31 21:41:19 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Apartments"):
+  
+Started GET "/" for ::1 at 2024-01-31 21:41:21 -0500
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.7ms | Allocations: 14)
+Completed 200 OK in 11ms (Views: 3.0ms | ActiveRecord: 0.0ms | Allocations: 214)
+
+
+  [1m[35m (1.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to AddCountryToCities (20240202011723)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (9.1ms)[0m  [1m[35mALTER TABLE "cities" ADD "country" character varying[0m
+  [1m[36mActiveRecord::SchemaMigration Create (1.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20240202011723') RETURNING "version"[0m
+  [1m[36mTRANSACTION (1.8ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(8338782850000184295)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for ::1 at 2024-02-01 20:35:10 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /Users/nasia/.asdf/installs/ruby/3.3.0/lib/ruby/gems/3.3.0/gems/railties-7.1.3/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.7ms | Allocations: 358)
+Completed 200 OK in 20ms (Views: 5.4ms | ActiveRecord: 0.0ms | Allocations: 3963)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:35:17 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (4.1ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  Rendered collection of templates [0 times] (Duration: 0.1ms | Allocations: 27)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 18.9ms | Allocations: 3857)
+  Rendered layout layouts/application.html.erb (Duration: 1206.9ms | Allocations: 146880)
+Completed 200 OK in 1252ms (Views: 1198.7ms | ActiveRecord: 10.1ms | Allocations: 157942)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:35:24 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (1.4ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 12)
+  Rendered cities/index.html.erb within layouts/application (Duration: 3.0ms | Allocations: 745)
+  Rendered layout layouts/application.html.erb (Duration: 25.8ms | Allocations: 8679)
+Completed 200 OK in 31ms (Views: 25.6ms | ActiveRecord: 1.4ms | Allocations: 9670)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:35:26 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.5ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 10)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 2.2ms | Allocations: 554)
+  Rendered layout layouts/application.html.erb (Duration: 15.9ms | Allocations: 6145)
+Completed 200 OK in 17ms (Views: 16.0ms | ActiveRecord: 0.5ms | Allocations: 6409)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:35:27 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (1.8ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 12)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 3.6ms | Allocations: 738)
+  Rendered layout layouts/application.html.erb (Duration: 11.2ms | Allocations: 6321)
+Completed 200 OK in 18ms (Views: 10.5ms | ActiveRecord: 1.8ms | Allocations: 7638)
+
+
+Started GET "/neighborhoods/new" for ::1 at 2024-02-01 20:35:28 -0500
+Processing by NeighborhoodsController#new as HTML
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms | Allocations: 504)
+
+
+  
+NoMethodError (undefined method `load_cities' for an instance of NeighborhoodsController):
+  
+activesupport (7.1.3) lib/active_support/callbacks.rb:403:in `block in make_lambda'
+activesupport (7.1.3) lib/active_support/callbacks.rb:183:in `block (2 levels) in halting_and_conditional'
+actionpack (7.1.3) lib/abstract_controller/callbacks.rb:34:in `block (2 levels) in <module:Callbacks>'
+activesupport (7.1.3) lib/active_support/callbacks.rb:184:in `block in halting_and_conditional'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `block in invoke_before'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `each'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `invoke_before'
+activesupport (7.1.3) lib/active_support/callbacks.rb:119:in `block in run_callbacks'
+actiontext (7.1.3) lib/action_text/rendering.rb:23:in `with_renderer'
+actiontext (7.1.3) lib/action_text/engine.rb:69:in `block (4 levels) in <class:Engine>'
+activesupport (7.1.3) lib/active_support/callbacks.rb:130:in `instance_exec'
+activesupport (7.1.3) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+activesupport (7.1.3) lib/active_support/callbacks.rb:141:in `run_callbacks'
+actionpack (7.1.3) lib/abstract_controller/callbacks.rb:258:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/rescue.rb:25:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/instrumentation.rb:74:in `block in process_action'
+activesupport (7.1.3) lib/active_support/notifications.rb:206:in `block in instrument'
+activesupport (7.1.3) lib/active_support/notifications/instrumenter.rb:58:in `instrument'
+activesupport (7.1.3) lib/active_support/notifications.rb:206:in `instrument'
+actionpack (7.1.3) lib/action_controller/metal/instrumentation.rb:73:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/params_wrapper.rb:261:in `process_action'
+activerecord (7.1.3) lib/active_record/railties/controller_runtime.rb:32:in `process_action'
+actionpack (7.1.3) lib/abstract_controller/base.rb:160:in `process'
+actionview (7.1.3) lib/action_view/rendering.rb:40:in `process'
+actionpack (7.1.3) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.3) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.0.8) lib/rack/tempfile_reaper.rb:20:in `call'
+rack (3.0.8) lib/rack/etag.rb:29:in `call'
+rack (3.0.8) lib/rack/conditional_get.rb:31:in `call'
+rack (3.0.8) lib/rack/head.rb:15:in `call'
+actionpack (7.1.3) lib/action_dispatch/http/permissions_policy.rb:36:in `call'
+actionpack (7.1.3) lib/action_dispatch/http/content_security_policy.rb:33:in `call'
+rack-session (2.0.0) lib/rack/session/abstract/id.rb:272:in `context'
+rack-session (2.0.0) lib/rack/session/abstract/id.rb:266:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/cookies.rb:689:in `call'
+activerecord (7.1.3) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.3) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.3) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `block in tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `tagged'
+activesupport (7.1.3) lib/active_support/broadcast_logger.rb:240:in `method_missing'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `call'
+sprockets-rails (3.4.2) lib/sprockets/rails/quiet_assets.rb:13:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.0.8) lib/rack/method_override.rb:28:in `call'
+rack (3.0.8) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.3) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.0.8) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.3) lib/rails/engine.rb:536:in `call'
+puma (6.4.2) lib/puma/configuration.rb:272:in `call'
+puma (6.4.2) lib/puma/request.rb:100:in `block in handle_request'
+puma (6.4.2) lib/puma/thread_pool.rb:378:in `with_force_shutdown'
+puma (6.4.2) lib/puma/request.rb:99:in `handle_request'
+puma (6.4.2) lib/puma/server.rb:464:in `process_client'
+puma (6.4.2) lib/puma/server.rb:245:in `block in run'
+puma (6.4.2) lib/puma/thread_pool.rb:155:in `block in spawn_thread'
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:37:21 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (1.5ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.1ms | Allocations: 10)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 7.0ms | Allocations: 546)
+  Rendered layout layouts/application.html.erb (Duration: 36.7ms | Allocations: 6144)
+Completed 200 OK in 38ms (Views: 36.0ms | ActiveRecord: 1.5ms | Allocations: 6408)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:37:23 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 10)
+  Rendered cities/index.html.erb within layouts/application (Duration: 1.8ms | Allocations: 542)
+  Rendered layout layouts/application.html.erb (Duration: 11.6ms | Allocations: 6124)
+Completed 200 OK in 13ms (Views: 11.6ms | ActiveRecord: 0.5ms | Allocations: 6379)
+
+
+Started GET "/cities/new" for ::1 at 2024-02-01 20:37:24 -0500
+Processing by CitiesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/new.html.erb within layouts/application
+  Rendered cities/_form.html.erb (Duration: 11.5ms | Allocations: 2448)
+  Rendered cities/new.html.erb within layouts/application (Duration: 12.5ms | Allocations: 2721)
+  Rendered layout layouts/application.html.erb (Duration: 18.5ms | Allocations: 8131)
+Completed 200 OK in 49ms (Views: 19.2ms | ActiveRecord: 7.6ms | Allocations: 27017)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:37:28 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.6ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 10)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 2.6ms | Allocations: 554)
+  Rendered layout layouts/application.html.erb (Duration: 16.4ms | Allocations: 6135)
+Completed 200 OK in 18ms (Views: 16.6ms | ActiveRecord: 0.6ms | Allocations: 6397)
+
+
+Started GET "/apartments/new" for ::1 at 2024-02-01 20:37:29 -0500
+Processing by ApartmentsController#new as HTML
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms | Allocations: 478)
+
+
+  
+NoMethodError (undefined method `load_neighborhoods_and_cities' for an instance of ApartmentsController):
+  
+activesupport (7.1.3) lib/active_support/callbacks.rb:403:in `block in make_lambda'
+activesupport (7.1.3) lib/active_support/callbacks.rb:183:in `block (2 levels) in halting_and_conditional'
+actionpack (7.1.3) lib/abstract_controller/callbacks.rb:34:in `block (2 levels) in <module:Callbacks>'
+activesupport (7.1.3) lib/active_support/callbacks.rb:184:in `block in halting_and_conditional'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `block in invoke_before'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `each'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `invoke_before'
+activesupport (7.1.3) lib/active_support/callbacks.rb:119:in `block in run_callbacks'
+actiontext (7.1.3) lib/action_text/rendering.rb:23:in `with_renderer'
+actiontext (7.1.3) lib/action_text/engine.rb:69:in `block (4 levels) in <class:Engine>'
+activesupport (7.1.3) lib/active_support/callbacks.rb:130:in `instance_exec'
+activesupport (7.1.3) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+activesupport (7.1.3) lib/active_support/callbacks.rb:141:in `run_callbacks'
+actionpack (7.1.3) lib/abstract_controller/callbacks.rb:258:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/rescue.rb:25:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/instrumentation.rb:74:in `block in process_action'
+activesupport (7.1.3) lib/active_support/notifications.rb:206:in `block in instrument'
+activesupport (7.1.3) lib/active_support/notifications/instrumenter.rb:58:in `instrument'
+activesupport (7.1.3) lib/active_support/notifications.rb:206:in `instrument'
+actionpack (7.1.3) lib/action_controller/metal/instrumentation.rb:73:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/params_wrapper.rb:261:in `process_action'
+activerecord (7.1.3) lib/active_record/railties/controller_runtime.rb:32:in `process_action'
+actionpack (7.1.3) lib/abstract_controller/base.rb:160:in `process'
+actionview (7.1.3) lib/action_view/rendering.rb:40:in `process'
+actionpack (7.1.3) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.3) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.0.8) lib/rack/tempfile_reaper.rb:20:in `call'
+rack (3.0.8) lib/rack/etag.rb:29:in `call'
+rack (3.0.8) lib/rack/conditional_get.rb:31:in `call'
+rack (3.0.8) lib/rack/head.rb:15:in `call'
+actionpack (7.1.3) lib/action_dispatch/http/permissions_policy.rb:36:in `call'
+actionpack (7.1.3) lib/action_dispatch/http/content_security_policy.rb:33:in `call'
+rack-session (2.0.0) lib/rack/session/abstract/id.rb:272:in `context'
+rack-session (2.0.0) lib/rack/session/abstract/id.rb:266:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/cookies.rb:689:in `call'
+activerecord (7.1.3) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.3) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.3) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `block in tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `tagged'
+activesupport (7.1.3) lib/active_support/broadcast_logger.rb:240:in `method_missing'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `call'
+sprockets-rails (3.4.2) lib/sprockets/rails/quiet_assets.rb:13:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.0.8) lib/rack/method_override.rb:28:in `call'
+rack (3.0.8) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.3) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.0.8) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.3) lib/rails/engine.rb:536:in `call'
+puma (6.4.2) lib/puma/configuration.rb:272:in `call'
+puma (6.4.2) lib/puma/request.rb:100:in `block in handle_request'
+puma (6.4.2) lib/puma/thread_pool.rb:378:in `with_force_shutdown'
+puma (6.4.2) lib/puma/request.rb:99:in `handle_request'
+puma (6.4.2) lib/puma/server.rb:464:in `process_client'
+puma (6.4.2) lib/puma/server.rb:245:in `block in run'
+puma (6.4.2) lib/puma/thread_pool.rb:155:in `block in spawn_thread'
+Started GET "/apartments" for ::1 at 2024-02-01 20:37:34 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.4ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 10)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 1.4ms | Allocations: 547)
+  Rendered layout layouts/application.html.erb (Duration: 16.8ms | Allocations: 6133)
+Completed 200 OK in 18ms (Views: 16.8ms | ActiveRecord: 0.4ms | Allocations: 6386)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:38:43 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 10)
+  Rendered cities/index.html.erb within layouts/application (Duration: 2.3ms | Allocations: 542)
+  Rendered layout layouts/application.html.erb (Duration: 21.0ms | Allocations: 6126)
+Completed 200 OK in 23ms (Views: 21.6ms | ActiveRecord: 0.5ms | Allocations: 6379)
+
+
+Started GET "/cities/new" for ::1 at 2024-02-01 20:38:44 -0500
+Processing by CitiesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/new.html.erb within layouts/application
+  Rendered cities/_form.html.erb (Duration: 8.3ms | Allocations: 910)
+  Rendered cities/new.html.erb within layouts/application (Duration: 9.6ms | Allocations: 993)
+  Rendered layout layouts/application.html.erb (Duration: 31.3ms | Allocations: 6516)
+Completed 200 OK in 34ms (Views: 32.8ms | ActiveRecord: 0.0ms | Allocations: 6778)
+
+
+Started POST "/cities" for ::1 at 2024-02-01 20:39:10 -0500
+Processing by CitiesController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "city"=>{"name"=>"Los Angeles", "state"=>"California", "country"=>"United States of America"}, "commit"=>"Create City"}
+[31mUnpermitted parameter: :country. Context: { controller: CitiesController, action: create, request: #<ActionDispatch::Request:0x0000000124a93fd8>, params: {"authenticity_token"=>"[FILTERED]", "city"=>{"name"=>"Los Angeles", "state"=>"California", "country"=>"United States of America"}, "commit"=>"Create City", "controller"=>"cities", "action"=>"create"} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/cities_controller.rb:27:in `block in create'
+  [1m[36mCity Create (3.2ms)[0m  [1m[32mINSERT INTO "cities" ("name", "state", "created_at", "updated_at", "country") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Los Angeles"], ["state", "California"], ["created_at", "2024-02-02 01:39:10.874670"], ["updated_at", "2024-02-02 01:39:10.874670"], ["country", nil]]
+  ↳ app/controllers/cities_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/cities_controller.rb:27:in `block in create'
+Redirected to http://localhost:3000/cities/1
+Completed 302 Found in 10ms (ActiveRecord: 4.2ms | Allocations: 3907)
+
+
+Started GET "/cities/1" for ::1 at 2024-02-01 20:39:10 -0500
+Processing by CitiesController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/cities_controller.rb:63:in `set_city'
+  Rendering layout layouts/application.html.erb
+  Rendering cities/show.html.erb within layouts/application
+  Rendered cities/_city.html.erb (Duration: 1.0ms | Allocations: 268)
+  Rendered cities/show.html.erb within layouts/application (Duration: 4.6ms | Allocations: 1256)
+  Rendered layout layouts/application.html.erb (Duration: 12.3ms | Allocations: 6690)
+Completed 200 OK in 20ms (Views: 12.8ms | ActiveRecord: 0.4ms | Allocations: 9670)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:39:16 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:9
+  Rendered collection of cities/_city.html.erb [1 times] (Duration: 0.8ms | Allocations: 338)
+  Rendered cities/index.html.erb within layouts/application (Duration: 2.9ms | Allocations: 968)
+  Rendered layout layouts/application.html.erb (Duration: 14.4ms | Allocations: 6636)
+Completed 200 OK in 16ms (Views: 14.6ms | ActiveRecord: 0.5ms | Allocations: 6891)
+
+
+Started GET "/cities/1" for ::1 at 2024-02-01 20:39:18 -0500
+Processing by CitiesController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mCity Load (1.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/cities_controller.rb:63:in `set_city'
+  Rendering layout layouts/application.html.erb
+  Rendering cities/show.html.erb within layouts/application
+  Rendered cities/_city.html.erb (Duration: 0.2ms | Allocations: 20)
+  Rendered cities/show.html.erb within layouts/application (Duration: 1.6ms | Allocations: 437)
+  Rendered layout layouts/application.html.erb (Duration: 13.8ms | Allocations: 5865)
+Completed 200 OK in 19ms (Views: 14.6ms | ActiveRecord: 1.4ms | Allocations: 6536)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:39:20 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.6ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:9
+  Rendered collection of cities/_city.html.erb [1 times] (Duration: 0.2ms | Allocations: 84)
+  Rendered cities/index.html.erb within layouts/application (Duration: 3.7ms | Allocations: 670)
+  Rendered layout layouts/application.html.erb (Duration: 17.1ms | Allocations: 6234)
+Completed 200 OK in 19ms (Views: 17.5ms | ActiveRecord: 0.5ms | Allocations: 6489)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:39:21 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.5ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 10)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 1.6ms | Allocations: 539)
+  Rendered layout layouts/application.html.erb (Duration: 13.4ms | Allocations: 6129)
+Completed 200 OK in 15ms (Views: 13.4ms | ActiveRecord: 0.5ms | Allocations: 6386)
+
+
+Started GET "/neighborhoods/new" for ::1 at 2024-02-01 20:39:23 -0500
+Processing by NeighborhoodsController#new as HTML
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.0ms | Allocations: 469)
+
+
+  
+NoMethodError (undefined method `load_cities' for an instance of NeighborhoodsController):
+  
+activesupport (7.1.3) lib/active_support/callbacks.rb:403:in `block in make_lambda'
+activesupport (7.1.3) lib/active_support/callbacks.rb:183:in `block (2 levels) in halting_and_conditional'
+actionpack (7.1.3) lib/abstract_controller/callbacks.rb:34:in `block (2 levels) in <module:Callbacks>'
+activesupport (7.1.3) lib/active_support/callbacks.rb:184:in `block in halting_and_conditional'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `block in invoke_before'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `each'
+activesupport (7.1.3) lib/active_support/callbacks.rb:598:in `invoke_before'
+activesupport (7.1.3) lib/active_support/callbacks.rb:119:in `block in run_callbacks'
+actiontext (7.1.3) lib/action_text/rendering.rb:23:in `with_renderer'
+actiontext (7.1.3) lib/action_text/engine.rb:69:in `block (4 levels) in <class:Engine>'
+activesupport (7.1.3) lib/active_support/callbacks.rb:130:in `instance_exec'
+activesupport (7.1.3) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+activesupport (7.1.3) lib/active_support/callbacks.rb:141:in `run_callbacks'
+actionpack (7.1.3) lib/abstract_controller/callbacks.rb:258:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/rescue.rb:25:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/instrumentation.rb:74:in `block in process_action'
+activesupport (7.1.3) lib/active_support/notifications.rb:206:in `block in instrument'
+activesupport (7.1.3) lib/active_support/notifications/instrumenter.rb:58:in `instrument'
+activesupport (7.1.3) lib/active_support/notifications.rb:206:in `instrument'
+actionpack (7.1.3) lib/action_controller/metal/instrumentation.rb:73:in `process_action'
+actionpack (7.1.3) lib/action_controller/metal/params_wrapper.rb:261:in `process_action'
+activerecord (7.1.3) lib/active_record/railties/controller_runtime.rb:32:in `process_action'
+actionpack (7.1.3) lib/abstract_controller/base.rb:160:in `process'
+actionview (7.1.3) lib/action_view/rendering.rb:40:in `process'
+actionpack (7.1.3) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.3) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.3) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.3) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.0.8) lib/rack/tempfile_reaper.rb:20:in `call'
+rack (3.0.8) lib/rack/etag.rb:29:in `call'
+rack (3.0.8) lib/rack/conditional_get.rb:31:in `call'
+rack (3.0.8) lib/rack/head.rb:15:in `call'
+actionpack (7.1.3) lib/action_dispatch/http/permissions_policy.rb:36:in `call'
+actionpack (7.1.3) lib/action_dispatch/http/content_security_policy.rb:33:in `call'
+rack-session (2.0.0) lib/rack/session/abstract/id.rb:272:in `context'
+rack-session (2.0.0) lib/rack/session/abstract/id.rb:266:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/cookies.rb:689:in `call'
+activerecord (7.1.3) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.3) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.3) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in `call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in `block in call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.3) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `block in tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.3) lib/active_support/tagged_logging.rb:135:in `tagged'
+activesupport (7.1.3) lib/active_support/broadcast_logger.rb:240:in `method_missing'
+railties (7.1.3) lib/rails/rack/logger.rb:24:in `call'
+sprockets-rails (3.4.2) lib/sprockets/rails/quiet_assets.rb:13:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.0.8) lib/rack/method_override.rb:28:in `call'
+rack (3.0.8) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.3) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.3) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.0.8) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.3) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+railties (7.1.3) lib/rails/engine.rb:536:in `call'
+puma (6.4.2) lib/puma/configuration.rb:272:in `call'
+puma (6.4.2) lib/puma/request.rb:100:in `block in handle_request'
+puma (6.4.2) lib/puma/thread_pool.rb:378:in `with_force_shutdown'
+puma (6.4.2) lib/puma/request.rb:99:in `handle_request'
+puma (6.4.2) lib/puma/server.rb:464:in `process_client'
+puma (6.4.2) lib/puma/server.rb:245:in `block in run'
+puma (6.4.2) lib/puma/thread_pool.rb:155:in `block in spawn_thread'
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:40:17 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.5ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.0ms | Allocations: 12)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 2.1ms | Allocations: 755)
+  Rendered layout layouts/application.html.erb (Duration: 24.2ms | Allocations: 23861)
+Completed 200 OK in 29ms (Views: 25.8ms | ActiveRecord: 0.5ms | Allocations: 25777)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:40:19 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.4ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  Rendered collection of templates [0 times] (Duration: 0.1ms | Allocations: 10)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 2.7ms | Allocations: 539)
+  Rendered layout layouts/application.html.erb (Duration: 20.0ms | Allocations: 6117)
+Completed 200 OK in 21ms (Views: 20.0ms | ActiveRecord: 0.4ms | Allocations: 6372)
+
+
+Started GET "/neighborhoods/new" for ::1 at 2024-02-01 20:40:21 -0500
+Processing by NeighborhoodsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/new.html.erb within layouts/application
+  [1m[36mCity Load (0.3ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/neighborhoods/_form.html.erb:21
+  Rendered neighborhoods/_form.html.erb (Duration: 23.4ms | Allocations: 5253)
+  Rendered neighborhoods/new.html.erb within layouts/application (Duration: 24.9ms | Allocations: 5522)
+  Rendered layout layouts/application.html.erb (Duration: 38.9ms | Allocations: 10931)
+Completed 200 OK in 53ms (Views: 37.2ms | ActiveRecord: 5.1ms | Allocations: 14112)
+
+
+Started POST "/neighborhoods" for ::1 at 2024-02-01 20:40:39 -0500
+Processing by NeighborhoodsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "neighborhood"=>{"name"=>"Hollywood", "city_id"=>"1"}, "commit"=>"Create Neighborhood"}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+  [1m[36mCity Load (0.4ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+  [1m[36mNeighborhood Create (1.1ms)[0m  [1m[32mINSERT INTO "neighborhoods" ("name", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "id"[0m  [["name", "Hollywood"], ["city_id", 1], ["created_at", "2024-02-02 01:40:39.074496"], ["updated_at", "2024-02-02 01:40:39.074496"]]
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+Redirected to http://localhost:3000/neighborhoods/1
+Completed 302 Found in 30ms (ActiveRecord: 2.1ms | Allocations: 7226)
+
+
+Started GET "/neighborhoods/1" for ::1 at 2024-02-01 20:40:39 -0500
+Processing by NeighborhoodsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/neighborhoods_controller.rb:62:in `set_neighborhood'
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/show.html.erb within layouts/application
+  Rendered neighborhoods/_neighborhood.html.erb (Duration: 0.4ms | Allocations: 227)
+  Rendered neighborhoods/show.html.erb within layouts/application (Duration: 1.9ms | Allocations: 989)
+  Rendered layout layouts/application.html.erb (Duration: 8.8ms | Allocations: 6530)
+Completed 200 OK in 13ms (Views: 9.3ms | ActiveRecord: 0.2ms | Allocations: 7910)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:40:41 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.8ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  Rendered collection of templates [0 times] (Duration: 0.1ms | Allocations: 12)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 3.9ms | Allocations: 733)
+  Rendered layout layouts/application.html.erb (Duration: 14.1ms | Allocations: 6343)
+Completed 200 OK in 18ms (Views: 14.4ms | ActiveRecord: 0.8ms | Allocations: 7851)
+
+
+Started GET "/apartments/new" for ::1 at 2024-02-01 20:40:43 -0500
+Processing by ApartmentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/new.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.3ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/apartments/_form.html.erb:36
+  [1m[36mCity Load (0.3ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/apartments/_form.html.erb:41
+  Rendered apartments/_form.html.erb (Duration: 12.2ms | Allocations: 3535)
+  Rendered apartments/new.html.erb within layouts/application (Duration: 14.1ms | Allocations: 3804)
+  Rendered layout layouts/application.html.erb (Duration: 22.3ms | Allocations: 9212)
+Completed 200 OK in 38ms (Views: 22.6ms | ActiveRecord: 4.5ms | Allocations: 15540)
+
+
+Started POST "/apartments" for ::1 at 2024-02-01 20:41:03 -0500
+Processing by ApartmentsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "apartment"=>{"street_address"=>"123 ", "bedrooms"=>"5", "rent"=>"5000", "notes"=>"", "neighborhood_id"=>"1", "city_id"=>"1"}, "commit"=>"Create Apartment"}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mApartment Create (2.8ms)[0m  [1m[32mINSERT INTO "apartments" ("street_address", "bedrooms", "rent", "notes", "neighborhood_id", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["street_address", "123 "], ["bedrooms", 5], ["rent", "5000.0"], ["notes", ""], ["neighborhood_id", 1], ["city_id", 1], ["created_at", "2024-02-02 01:41:03.059895"], ["updated_at", "2024-02-02 01:41:03.059895"]]
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+Redirected to http://localhost:3000/apartments/1
+Completed 302 Found in 50ms (ActiveRecord: 4.3ms | Allocations: 6342)
+
+
+Started GET "/apartments/1" for ::1 at 2024-02-01 20:41:03 -0500
+Processing by ApartmentsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mApartment Load (0.3ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments" WHERE "apartments"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:63:in `set_apartment'
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/show.html.erb within layouts/application
+  Rendered apartments/_apartment.html.erb (Duration: 0.4ms | Allocations: 328)
+  Rendered apartments/show.html.erb within layouts/application (Duration: 2.0ms | Allocations: 1042)
+  Rendered layout layouts/application.html.erb (Duration: 8.1ms | Allocations: 6450)
+Completed 200 OK in 11ms (Views: 8.5ms | ActiveRecord: 0.3ms | Allocations: 7799)
+
+
+Started GET "/apartments/1/edit" for ::1 at 2024-02-01 20:41:14 -0500
+Processing by ApartmentsController#edit as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mApartment Load (0.3ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments" WHERE "apartments"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:63:in `set_apartment'
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/edit.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.3ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/apartments/_form.html.erb:36
+  [1m[36mCity Load (0.3ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/apartments/_form.html.erb:41
+  Rendered apartments/_form.html.erb (Duration: 4.8ms | Allocations: 2493)
+  Rendered apartments/edit.html.erb within layouts/application (Duration: 5.4ms | Allocations: 2745)
+  Rendered layout layouts/application.html.erb (Duration: 14.1ms | Allocations: 8149)
+Completed 200 OK in 17ms (Views: 14.1ms | ActiveRecord: 0.8ms | Allocations: 8890)
+
+
+Started PATCH "/apartments/1" for ::1 at 2024-02-01 20:42:18 -0500
+Processing by ApartmentsController#update as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "apartment"=>{"street_address"=>"123 ", "bedrooms"=>"5", "rent"=>"5000.0", "notes"=>"", "neighborhood_id"=>"1", "city_id"=>"1"}, "commit"=>"Update Apartment", "id"=>"1"}
+  [1m[36mApartment Load (0.2ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments" WHERE "apartments"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:63:in `set_apartment'
+Redirected to http://localhost:3000/apartments/1
+Completed 302 Found in 3ms (ActiveRecord: 0.2ms | Allocations: 1138)
+
+
+Started GET "/apartments/1" for ::1 at 2024-02-01 20:42:18 -0500
+Processing by ApartmentsController#show as TURBO_STREAM
+  Parameters: {"id"=>"1"}
+  [1m[36mApartment Load (0.4ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments" WHERE "apartments"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:63:in `set_apartment'
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/show.html.erb within layouts/application
+  Rendered apartments/_apartment.html.erb (Duration: 0.1ms | Allocations: 31)
+  Rendered apartments/show.html.erb within layouts/application (Duration: 1.0ms | Allocations: 477)
+  Rendered layout layouts/application.html.erb (Duration: 9.6ms | Allocations: 6018)
+Completed 200 OK in 13ms (Views: 10.2ms | ActiveRecord: 0.4ms | Allocations: 6697)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:42:20 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:9
+  Rendered collection of cities/_city.html.erb [1 times] (Duration: 0.5ms | Allocations: 325)
+  Rendered cities/index.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1117)
+  Rendered layout layouts/application.html.erb (Duration: 11.0ms | Allocations: 6841)
+Completed 200 OK in 13ms (Views: 11.5ms | ActiveRecord: 0.4ms | Allocations: 7371)
+
+
+Started GET "/cities/new" for ::1 at 2024-02-01 20:42:24 -0500
+Processing by CitiesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/new.html.erb within layouts/application
+  Rendered cities/_form.html.erb (Duration: 2.3ms | Allocations: 1273)
+  Rendered cities/new.html.erb within layouts/application (Duration: 3.1ms | Allocations: 1538)
+  Rendered layout layouts/application.html.erb (Duration: 12.5ms | Allocations: 6946)
+Completed 200 OK in 14ms (Views: 13.0ms | ActiveRecord: 0.0ms | Allocations: 7283)
+
+
+Started POST "/cities" for ::1 at 2024-02-01 20:42:35 -0500
+Processing by CitiesController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "city"=>{"name"=>"New York", "state"=>"New York", "country"=>"United States of America"}, "commit"=>"Create City"}
+[31mUnpermitted parameter: :country. Context: { controller: CitiesController, action: create, request: #<ActionDispatch::Request:0x0000000124f9d2b8>, params: {"authenticity_token"=>"[FILTERED]", "city"=>{"name"=>"New York", "state"=>"New York", "country"=>"United States of America"}, "commit"=>"Create City", "controller"=>"cities", "action"=>"create"} }[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/cities_controller.rb:27:in `block in create'
+  [1m[36mCity Create (1.4ms)[0m  [1m[32mINSERT INTO "cities" ("name", "state", "created_at", "updated_at", "country") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "New York"], ["state", "New York"], ["created_at", "2024-02-02 01:42:35.520668"], ["updated_at", "2024-02-02 01:42:35.520668"], ["country", nil]]
+  ↳ app/controllers/cities_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/cities_controller.rb:27:in `block in create'
+Redirected to http://localhost:3000/cities/2
+Completed 302 Found in 6ms (ActiveRecord: 2.1ms | Allocations: 2175)
+
+
+Started GET "/cities/2" for ::1 at 2024-02-01 20:42:35 -0500
+Processing by CitiesController#show as TURBO_STREAM
+  Parameters: {"id"=>"2"}
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/cities_controller.rb:63:in `set_city'
+  Rendering layout layouts/application.html.erb
+  Rendering cities/show.html.erb within layouts/application
+  Rendered cities/_city.html.erb (Duration: 0.5ms | Allocations: 236)
+  Rendered cities/show.html.erb within layouts/application (Duration: 2.0ms | Allocations: 932)
+  Rendered layout layouts/application.html.erb (Duration: 9.0ms | Allocations: 6340)
+Completed 200 OK in 13ms (Views: 9.6ms | ActiveRecord: 0.2ms | Allocations: 7649)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:47:19 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.6ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:10
+  Rendered cities/index.html.erb within layouts/application (Duration: 10.0ms | Allocations: 4490)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | Allocations: 4582)
+Completed 500 Internal Server Error in 14ms (ActiveRecord: 3.4ms | Allocations: 6172)
+
+
+  
+ActionView::Template::Error (undefined method `language' for an instance of City):
+    10:     <% @cities.each do |city| %>
+    11:      <li>
+    12:       <%= link_to city.name, city_path(city) %>
+    13:       <% if city.language.present? %>
+    14:         (<%= city.language %>)
+    15:       <% end %>
+    16:     </li>
+  
+app/views/cities/index.html.erb:13
+app/views/cities/index.html.erb:10
+Started GET "/cities" for ::1 at 2024-02-01 20:47:37 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.4ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:10
+  Rendered cities/index.html.erb within layouts/application (Duration: 9.4ms | Allocations: 4527)
+  Rendered layout layouts/application.html.erb (Duration: 9.6ms | Allocations: 4619)
+Completed 500 Internal Server Error in 13ms (ActiveRecord: 3.7ms | Allocations: 6205)
+
+
+  
+ActionView::Template::Error (undefined method `language' for an instance of City):
+    10:     <% @cities.each do |city| %>
+    11:      <li>
+    12:       <%= link_to city.name, city_path(city) %>
+    13: #      <% if city.language.present? %>
+    14: #        (<%= city.language %>)
+    15:       <% end %>
+    16:     </li>
+  
+app/views/cities/index.html.erb:13
+app/views/cities/index.html.erb:10
+Started GET "/cities" for ::1 at 2024-02-01 20:47:45 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  Rendered cities/index.html.erb within layouts/application (Duration: 1.4ms | Allocations: 1231)
+  Rendered layout layouts/application.html.erb (Duration: 1.6ms | Allocations: 1330)
+Completed 500 Internal Server Error in 6ms (ActiveRecord: 0.0ms | Allocations: 2944)
+
+
+  
+ActionView::SyntaxErrorInTemplate (Encountered a syntax error while rendering template: check <div class="w-full">
+
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-4xl">Cities</h1>
+    <%= link_to "New city", new_city_path, class: "rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium" %>
+  </div>
+
+  <div id="cities" class="min-w-full">
+    <ul>
+    <% @cities.each do |city| %>
+     <li>
+      <%= link_to city.name, city_path(city) %>
+      <% end %>
+    </li>
+  <% end %>
+  </ul>
+</div>
+</div>
+
+
+):
+1:    <div class="w-full">
+2:    
+3:      <div class="flex justify-between items-center">
+4:        <h1 class="font-bold text-4xl">Cities</h1>
+5:        <%= link_to "New city", new_city_path, class: "rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium" %>
+6:      </div>
+7:    
+8:      <div id="cities" class="min-w-full">
+9:        <ul>
+10:        <% @cities.each do |city| %>
+11:         <li>
+12:          <%= link_to city.name, city_path(city) %>
+13:          <% end %>
+14:        </li>
+15:      <% end %>
+16:      </ul>
+17:    </div>
+18:    </div>
+  
+app/views/cities/index.html.erb:22: syntax error, unexpected `end'
+Started GET "/cities" for ::1 at 2024-02-01 20:49:27 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:10
+  Rendered cities/index.html.erb within layouts/application (Duration: 7.5ms | Allocations: 3467)
+  Rendered layout layouts/application.html.erb (Duration: 33.2ms | Allocations: 26574)
+Completed 200 OK in 38ms (Views: 32.9ms | ActiveRecord: 3.0ms | Allocations: 28183)
+
+
+Started GET "/cities/new" for ::1 at 2024-02-01 20:49:31 -0500
+Processing by CitiesController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/new.html.erb within layouts/application
+  Rendered cities/_form.html.erb (Duration: 2.1ms | Allocations: 1314)
+  Rendered cities/new.html.erb within layouts/application (Duration: 3.3ms | Allocations: 1580)
+  Rendered layout layouts/application.html.erb (Duration: 11.4ms | Allocations: 6988)
+Completed 200 OK in 13ms (Views: 11.9ms | ActiveRecord: 0.0ms | Allocations: 7326)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:52:17 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.5ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  Rendered collection of apartments/_apartment.html.erb [1 times] (Duration: 22.2ms | Allocations: 10441)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 31.3ms | Allocations: 14955)
+  Rendered layout layouts/application.html.erb (Duration: 54.3ms | Allocations: 38065)
+Completed 200 OK in 59ms (Views: 46.9ms | ActiveRecord: 8.8ms | Allocations: 40214)
+
+
+Started GET "/apartments/new" for ::1 at 2024-02-01 20:52:21 -0500
+Processing by ApartmentsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/new.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.4ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/apartments/_form.html.erb:36
+  [1m[36mCity Load (0.3ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/apartments/_form.html.erb:41
+  Rendered apartments/_form.html.erb (Duration: 23.3ms | Allocations: 3111)
+  Rendered apartments/new.html.erb within layouts/application (Duration: 24.3ms | Allocations: 3376)
+  Rendered layout layouts/application.html.erb (Duration: 30.8ms | Allocations: 8784)
+Completed 200 OK in 50ms (Views: 47.8ms | ActiveRecord: 0.6ms | Allocations: 9128)
+
+
+Started POST "/apartments" for ::1 at 2024-02-01 20:52:29 -0500
+Processing by ApartmentsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "apartment"=>{"street_address"=>"1", "bedrooms"=>"1", "rent"=>"100", "notes"=>"", "neighborhood_id"=>"1", "city_id"=>"2"}, "commit"=>"Create Apartment"}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mApartment Create (0.5ms)[0m  [1m[32mINSERT INTO "apartments" ("street_address", "bedrooms", "rent", "notes", "neighborhood_id", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["street_address", "1"], ["bedrooms", 1], ["rent", "100.0"], ["notes", ""], ["neighborhood_id", 1], ["city_id", 2], ["created_at", "2024-02-02 01:52:29.100011"], ["updated_at", "2024-02-02 01:52:29.100011"]]
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/apartments_controller.rb:27:in `block in create'
+Redirected to http://localhost:3000/apartments/2
+Completed 302 Found in 9ms (ActiveRecord: 1.4ms | Allocations: 3920)
+
+
+Started GET "/apartments/2" for ::1 at 2024-02-01 20:52:29 -0500
+Processing by ApartmentsController#show as TURBO_STREAM
+  Parameters: {"id"=>"2"}
+  [1m[36mApartment Load (0.5ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments" WHERE "apartments"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/apartments_controller.rb:63:in `set_apartment'
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/show.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.4ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.1ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  Rendered apartments/_apartment.html.erb (Duration: 3.5ms | Allocations: 1402)
+  Rendered apartments/show.html.erb within layouts/application (Duration: 5.3ms | Allocations: 2120)
+  Rendered layout layouts/application.html.erb (Duration: 11.5ms | Allocations: 7661)
+Completed 200 OK in 15ms (Views: 11.6ms | ActiveRecord: 1.0ms | Allocations: 9042)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:52:31 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.5ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  [1m[36mNeighborhood Load (0.3ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  [1m[36mCACHE Neighborhood Load (0.0ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  Rendered collection of apartments/_apartment.html.erb [2 times] (Duration: 6.3ms | Allocations: 2273)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 8.3ms | Allocations: 2883)
+  Rendered layout layouts/application.html.erb (Duration: 16.5ms | Allocations: 8458)
+Completed 200 OK in 18ms (Views: 15.8ms | ActiveRecord: 1.2ms | Allocations: 8712)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:53:09 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.4ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered collection of neighborhoods/_neighborhood.html.erb [1 times] (Duration: 2.7ms | Allocations: 2248)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 5.1ms | Allocations: 3039)
+  Rendered layout layouts/application.html.erb (Duration: 14.1ms | Allocations: 8636)
+Completed 200 OK in 16ms (Views: 14.8ms | ActiveRecord: 0.6ms | Allocations: 9166)
+
+
+Started GET "/neighborhoods/1" for ::1 at 2024-02-01 20:53:13 -0500
+Processing by NeighborhoodsController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/neighborhoods_controller.rb:62:in `set_neighborhood'
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/show.html.erb within layouts/application
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered neighborhoods/_neighborhood.html.erb (Duration: 1.5ms | Allocations: 765)
+  Rendered neighborhoods/show.html.erb within layouts/application (Duration: 2.9ms | Allocations: 1397)
+  Rendered layout layouts/application.html.erb (Duration: 14.2ms | Allocations: 6929)
+Completed 200 OK in 18ms (Views: 14.5ms | ActiveRecord: 0.4ms | Allocations: 8234)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:53:14 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (1.9ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered collection of neighborhoods/_neighborhood.html.erb [1 times] (Duration: 3.2ms | Allocations: 633)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 8.1ms | Allocations: 1216)
+  Rendered layout layouts/application.html.erb (Duration: 22.1ms | Allocations: 6910)
+Completed 200 OK in 24ms (Views: 20.6ms | ActiveRecord: 2.1ms | Allocations: 7165)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:53:16 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.4ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  [1m[36mNeighborhood Load (0.8ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (19.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  [1m[36mCACHE Neighborhood Load (0.0ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.9ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  Rendered collection of apartments/_apartment.html.erb [2 times] (Duration: 30.6ms | Allocations: 2262)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 33.2ms | Allocations: 2872)
+  Rendered layout layouts/application.html.erb (Duration: 43.3ms | Allocations: 8444)
+Completed 200 OK in 45ms (Views: 22.5ms | ActiveRecord: 21.6ms | Allocations: 8699)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:53:17 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:10
+  Rendered cities/index.html.erb within layouts/application (Duration: 2.5ms | Allocations: 712)
+  Rendered layout layouts/application.html.erb (Duration: 13.0ms | Allocations: 6309)
+Completed 200 OK in 15ms (Views: 13.7ms | ActiveRecord: 0.5ms | Allocations: 6837)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:53:18 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (2.5ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  [1m[36mCity Load (0.3ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered collection of neighborhoods/_neighborhood.html.erb [1 times] (Duration: 6.8ms | Allocations: 633)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 11.5ms | Allocations: 1216)
+  Rendered layout layouts/application.html.erb (Duration: 22.6ms | Allocations: 6924)
+Completed 200 OK in 24ms (Views: 20.7ms | ActiveRecord: 2.8ms | Allocations: 7179)
+
+
+Started GET "/neighborhoods/new" for ::1 at 2024-02-01 20:53:19 -0500
+Processing by NeighborhoodsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/new.html.erb within layouts/application
+  [1m[36mCity Load (0.6ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/neighborhoods/_form.html.erb:21
+  Rendered neighborhoods/_form.html.erb (Duration: 4.7ms | Allocations: 1606)
+  Rendered neighborhoods/new.html.erb within layouts/application (Duration: 6.0ms | Allocations: 1873)
+  Rendered layout layouts/application.html.erb (Duration: 14.2ms | Allocations: 7382)
+Completed 200 OK in 16ms (Views: 14.2ms | ActiveRecord: 0.6ms | Allocations: 7718)
+
+
+Started POST "/neighborhoods" for ::1 at 2024-02-01 20:53:25 -0500
+Processing by NeighborhoodsController#create as TURBO_STREAM
+  Parameters: {"authenticity_token"=>"[FILTERED]", "neighborhood"=>{"name"=>"Westchester", "city_id"=>"2"}, "commit"=>"Create Neighborhood"}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+  [1m[36mNeighborhood Create (0.4ms)[0m  [1m[32mINSERT INTO "neighborhoods" ("name", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "id"[0m  [["name", "Westchester"], ["city_id", 2], ["created_at", "2024-02-02 01:53:25.383783"], ["updated_at", "2024-02-02 01:53:25.383783"]]
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/neighborhoods_controller.rb:26:in `block in create'
+Redirected to http://localhost:3000/neighborhoods/2
+Completed 302 Found in 9ms (ActiveRecord: 1.6ms | Allocations: 2985)
+
+
+Started GET "/neighborhoods/2" for ::1 at 2024-02-01 20:53:25 -0500
+Processing by NeighborhoodsController#show as TURBO_STREAM
+  Parameters: {"id"=>"2"}
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/neighborhoods_controller.rb:62:in `set_neighborhood'
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/show.html.erb within layouts/application
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered neighborhoods/_neighborhood.html.erb (Duration: 1.8ms | Allocations: 569)
+  Rendered neighborhoods/show.html.erb within layouts/application (Duration: 3.2ms | Allocations: 1000)
+  Rendered layout layouts/application.html.erb (Duration: 11.0ms | Allocations: 6408)
+Completed 200 OK in 15ms (Views: 11.4ms | ActiveRecord: 0.4ms | Allocations: 7074)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:53:27 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.5ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered collection of neighborhoods/_neighborhood.html.erb [2 times] (Duration: 3.2ms | Allocations: 1256)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 5.4ms | Allocations: 1850)
+  Rendered layout layouts/application.html.erb (Duration: 17.9ms | Allocations: 7514)
+Completed 200 OK in 19ms (Views: 17.7ms | ActiveRecord: 0.8ms | Allocations: 7769)
+
+
+Started GET "/apartments" for ::1 at 2024-02-01 20:53:30 -0500
+Processing by ApartmentsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering apartments/index.html.erb within layouts/application
+  [1m[36mApartment Load (0.5ms)[0m  [1m[34mSELECT "apartments".* FROM "apartments"[0m
+  ↳ app/views/apartments/index.html.erb:10
+  [1m[36mNeighborhood Load (0.2ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  [1m[36mCACHE Neighborhood Load (0.0ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods" WHERE "neighborhoods"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:24
+  [1m[36mCity Load (0.2ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/apartments/_apartment.html.erb:29
+  Rendered collection of apartments/_apartment.html.erb [2 times] (Duration: 7.2ms | Allocations: 2262)
+  Rendered apartments/index.html.erb within layouts/application (Duration: 10.1ms | Allocations: 2872)
+  Rendered layout layouts/application.html.erb (Duration: 17.8ms | Allocations: 8555)
+Completed 200 OK in 19ms (Views: 17.3ms | ActiveRecord: 1.1ms | Allocations: 8810)
+
+
+Started GET "/cities" for ::1 at 2024-02-01 20:53:32 -0500
+Processing by CitiesController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering cities/index.html.erb within layouts/application
+  [1m[36mCity Load (0.5ms)[0m  [1m[34mSELECT "cities".* FROM "cities"[0m
+  ↳ app/views/cities/index.html.erb:10
+  Rendered cities/index.html.erb within layouts/application (Duration: 2.0ms | Allocations: 524)
+  Rendered layout layouts/application.html.erb (Duration: 11.7ms | Allocations: 6081)
+Completed 200 OK in 13ms (Views: 11.8ms | ActiveRecord: 0.5ms | Allocations: 6336)
+
+
+Started GET "/neighborhoods" for ::1 at 2024-02-01 20:53:33 -0500
+Processing by NeighborhoodsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering neighborhoods/index.html.erb within layouts/application
+  [1m[36mNeighborhood Load (0.7ms)[0m  [1m[34mSELECT "neighborhoods".* FROM "neighborhoods"[0m
+  ↳ app/views/neighborhoods/index.html.erb:9
+  [1m[36mCity Load (0.4ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  [1m[36mCity Load (0.3ms)[0m  [1m[34mSELECT "cities".* FROM "cities" WHERE "cities"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/views/neighborhoods/_neighborhood.html.erb:9
+  Rendered collection of neighborhoods/_neighborhood.html.erb [2 times] (Duration: 5.1ms | Allocations: 1256)
+  Rendered neighborhoods/index.html.erb within layouts/application (Duration: 7.6ms | Allocations: 1850)
+  Rendered layout layouts/application.html.erb (Duration: 19.5ms | Allocations: 7434)
+Completed 200 OK in 21ms (Views: 18.7ms | ActiveRecord: 1.4ms | Allocations: 7689)
+
+
