@@ -21,13 +21,13 @@ default: &default
 
 development:
   <<: *default
-  database: roommatic_aam112_development
+  database: roommatic_as1234_development
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
   # When left blank, PostgreSQL will use the default role. This is
   # the same name as the operating system user running Rails.
-  #username: roommatic_aam112
+  #username: roommatic_as1234
 
   # The password associated with the PostgreSQL role (username).
   #password:
@@ -55,7 +55,7 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: roommatic_aam112_test
+  database: roommatic_as1234_test
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -79,6 +79,6 @@ test:
 #
 production:
   <<: *default
-  database: roommatic_aam112_production
-  username: roommatic_aam112
-  password: <%= ENV["ROOMMATIC_AAM112_DATABASE_PASSWORD"] %>
+  database: roommatic_as1234_production
+  username: roommatic_as1234
+  password: <%= ENV["ROOMMATIC_AS1234_DATABASE_PASSWORD"] %>

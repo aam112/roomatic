@@ -1,5 +1,7 @@
-class NeighborhoodsController < ApplicationController
-  before_action :set_neighborhood, only: %i[ show edit update destroy ]
+class NeighborhoodsController < PublicController
+  before_action :set_neighborhood, only: %i[show edit update destroy]
+  before_action :set_form_values, only: %i[new edit create update]
+
   # GET /neighborhoods or /neighborhoods.json
   def index
     @neighborhoods = Neighborhood.all
@@ -12,10 +14,12 @@ class NeighborhoodsController < ApplicationController
   # GET /neighborhoods/new
   def new
     @neighborhood = Neighborhood.new
+    set_form_values
   end
 
   # GET /neighborhoods/1/edit
   def edit
+    set_form_values
   end
 
   # POST /neighborhoods or /neighborhoods.json
@@ -31,6 +35,7 @@ class NeighborhoodsController < ApplicationController
         format.json { render json: @neighborhood.errors, status: :unprocessable_entity }
       end
     end
+    set_form_values
   end
 
   # PATCH/PUT /neighborhoods/1 or /neighborhoods/1.json
@@ -44,12 +49,12 @@ class NeighborhoodsController < ApplicationController
         format.json { render json: @neighborhood.errors, status: :unprocessable_entity }
       end
     end
+    set_form_values
   end
 
   # DELETE /neighborhoods/1 or /neighborhoods/1.json
   def destroy
     @neighborhood.destroy!
-
     respond_to do |format|
       format.html { redirect_to neighborhoods_url, notice: "Neighborhood was successfully destroyed." }
       format.json { head :no_content }
@@ -57,14 +62,15 @@ class NeighborhoodsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
     def set_neighborhood
       @neighborhood = Neighborhood.find(params[:id])
     end
 
-    # Only allow a list of trusted parameters through.
     def neighborhood_params
       params.require(:neighborhood).permit(:name, :city_id)
-    
+    end
+
+    def set_form_values
+      @neighborhoods = Neighborhood.all
     end
 end

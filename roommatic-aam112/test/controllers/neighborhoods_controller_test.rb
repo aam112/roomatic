@@ -2,7 +2,7 @@ require "test_helper"
 
 class NeighborhoodsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @neighborhood = neighborhoods(:one)
+    @neighborhood = neighborhoods(:upper_east_side)
   end
 
   test "should get index" do

@@ -67,6 +67,7 @@ class ApartmentsController < ApplicationController
     def apartment_params
       params.require(:apartment).permit(:street_address, :bedrooms, :rent, :notes, :neighborhood_id, :city_id)
     end
+    
 
     def city_params
       params.require(:city).permit(:name, :country) # Add :country to the permitted attributes

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>RoommaticAam112</title>
+    <title>RoommaticAS1234</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -17,6 +17,12 @@
         <%= link_to 'Neighborhoods', neighborhoods_path, class: "inline-block border border-white rounded hover:border-gray-200 text-blue-500 hover:bg-gray-200 py-1 px-3" %>
         <%= link_to 'Cities', cities_path, class: "inline-block border border-white rounded hover:border-gray-200 text-blue-500 hover:bg-gray-200 py-1 px-3" %>
         <%= link_to 'Apartments', apartments_path, class: "inline-block border border-white rounded hover:border-gray-200 text-blue-500 hover:bg-gray-200 py-1 px-3" %>
+        <% if @current_user %>
+            <%= link_to current_user.email, root_path, lass: "inline-block border border-white rounded hover:border-gray-200 text-blue-500 hover:bg-gray-200 py-1 px-3" %>
+            <%= button_to 'Logout', logout_path, method: :delete, class: "inline-block border border-white rounded hover:border-gray-200 text-blue-500 hover:bg-gray-200 py-1 px-3" %>
+          <% else %>
+            <%= link_to 'Login', login_path, class: "inline-block border border-white rounded hover:border-gray-200 text-blue-500 hover:bg-gray-200 py-1 px-3" %>
+          <% end %>
       </div>
   </nav>
   <div class="w-full mx-20 my-3">

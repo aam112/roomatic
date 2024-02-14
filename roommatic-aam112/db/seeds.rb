@@ -7,3 +7,28 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
+new_york_city = City.create!({name: 'New York City', state: 'New York', country: 'usa'})
+boston = City.create!({name: 'Boston', state: 'Massachusetts', country:'usa'})
+
+upper_east_side = Neighborhood.create!({name: 'Upper East Side', city: new_york_city})
+west_boston = Neighborhood.create!({name: 'West Boston', city: boston})
+
+apartment_a = Apartment.create!({
+  street_address: 'Street A',
+  bedrooms: 1,
+  rent: 100.99,
+  notes: 'MyText short',
+  neighborhood: upper_east_side,
+  city: new_york_city
+})
+
+apartment_b = Apartment.create!({
+  street_address: 'Street B',
+  bedrooms: 2,
+  rent: 200.99,
+  notes: 'MyText long',
+  neighborhood: west_boston,
+  city: boston
+})

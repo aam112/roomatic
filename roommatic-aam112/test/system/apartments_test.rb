@@ -15,8 +15,8 @@ class ApartmentsTest < ApplicationSystemTestCase
     click_on "New apartment"
 
     fill_in "Bedrooms", with: @apartment.bedrooms
-    fill_in "City", with: @apartment.city_id
-    fill_in "Neighborhood", with: @apartment.neighborhood_id
+    fill_in "City id", with: @apartment.city_id
+    fill_in "Neighborhood id", with: @apartment.neighborhood_id
     fill_in "Notes", with: @apartment.notes
     fill_in "Rent", with: @apartment.rent
     fill_in "Street address", with: @apartment.street_address
@@ -31,8 +31,8 @@ class ApartmentsTest < ApplicationSystemTestCase
     click_on "Edit this apartment", match: :first
 
     fill_in "Bedrooms", with: @apartment.bedrooms
-    fill_in "City", with: @apartment.city_id
-    fill_in "Neighborhood", with: @apartment.neighborhood_id
+    fill_in "City id", with: @apartment.city_id
+    fill_in "Neighborhood id", with: @apartment.neighborhood_id
     fill_in "Notes", with: @apartment.notes
     fill_in "Rent", with: @apartment.rent
     fill_in "Street address", with: @apartment.street_address

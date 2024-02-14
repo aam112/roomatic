@@ -2,7 +2,9 @@ require "test_helper"
 
 class ApartmentsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @apartment = apartments(:one)
+    @apartment = apartments(:apartment_1)
+    @user = users(:one)
+    login_as(@user) # Authenticate a user before each test
   end
 
   test "should get index" do
@@ -17,7 +19,7 @@ class ApartmentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create apartment" do
     assert_difference("Apartment.count") do
-      post apartments_url, params: { apartment: { bedrooms: @apartment.bedrooms, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: @apartment.rent, street_address: @apartment.street_address } }
+      post apartments_url, params: { apartment: { bedrooms: 3, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: 400, street_address: 'newest street' } }
     end
 
     assert_redirected_to apartment_url(Apartment.last)
@@ -34,7 +36,7 @@ class ApartmentsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update apartment" do
-    patch apartment_url(@apartment), params: { apartment: { bedrooms: @apartment.bedrooms, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: @apartment.rent, street_address: @apartment.street_address } }
+    patch apartment_url(@apartment), params: { apartment: { bedrooms: 5, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: 300, street_address: 'test another adress' } }
     assert_redirected_to apartment_url(@apartment)
   end
 

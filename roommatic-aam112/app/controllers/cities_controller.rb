@@ -1,4 +1,4 @@
-class CitiesController < ApplicationController
+class CitiesController < PublicController
   before_action :set_city, only: %i[ show edit update destroy ]
 
   # GET /cities or /cities.json
@@ -13,10 +13,12 @@ class CitiesController < ApplicationController
   # GET /cities/new
   def new
     @city = City.new
+    set_form_values
   end
 
   # GET /cities/1/edit
   def edit
+    set_form_values
   end
 
   # POST /cities or /cities.json
@@ -32,6 +34,7 @@ class CitiesController < ApplicationController
         format.json { render json: @city.errors, status: :unprocessable_entity }
       end
     end
+    set_form_values
   end
 
   # PATCH/PUT /cities/1 or /cities/1.json
@@ -45,6 +48,7 @@ class CitiesController < ApplicationController
         format.json { render json: @city.errors, status: :unprocessable_entity }
       end
     end
+    set_form_values
   end
 
   # DELETE /cities/1 or /cities/1.json
@@ -66,5 +70,10 @@ class CitiesController < ApplicationController
     # Only allow a list of trusted parameters through.
     def city_params
       params.require(:city).permit(:name, :state, :country)
+    end
+
+
+    def set_form_values
+      @cities = City.all
     end
 end

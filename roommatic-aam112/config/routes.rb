@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  get 'home' => 'home#index'
+  controller :sessions do
+    get  'login' => :new
+    post 'login' => :create
+    delete 'logout' => :destroy
+  end
+
+  get 'register' => 'register#new', as: 'register'
+  post 'register' => 'register#create'
+
+  resources :users
   resources :apartments
   resources :neighborhoods
   resources :cities
@@ -9,5 +20,5 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
 end

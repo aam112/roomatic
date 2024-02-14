@@ -6,6 +6,13 @@
   </div>
 
   <div id="neighborhoods" class="min-w-full">
-    <%= render @neighborhoods %>
+    <ul>
+      <% @neighborhoods.each do |neighborhood| %>
+        <li>
+          <%= link_to neighborhood.name, neighborhood_path(neighborhood) %>
+        </li>
+      <% end %>
+    </ul>
   </div>
+
 </div>

@@ -2,7 +2,7 @@ require "test_helper"
 
 class CitiesControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @city = cities(:one)
+    @city = cities(:new_york_city)
   end
 
   test "should get index" do
@@ -17,7 +17,7 @@ class CitiesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create city" do
     assert_difference("City.count") do
-      post cities_url, params: { city: { name: @city.name, state: @city.state } }
+      post cities_url, params: { city: { name: 'newest city', state: @city.state } }
     end
 
     assert_redirected_to city_url(City.last)
