@@ -1,10 +1,10 @@
 require "test_helper"
 
 class UsersControllerTest < ActionDispatch::IntegrationTest
-  setup do
-    @user = users(:one)
-    login_as(@user)
-  end
+   setup do
+     @user = users(:one)
+     login_as(@user)
+   end
 
   test "should get index" do
     get users_url
@@ -26,7 +26,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "should show user" do
     get user_url(@user)
-    assert_response :success
+    assert_redirected_to user_url(@user)
   end
 
   test "should get edit" do

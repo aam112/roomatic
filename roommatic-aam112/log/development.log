@@ -6893,3 +6893,130 @@ Processing by SessionsController#new as HTML
 Completed 200 OK in 409ms (Views: 399.4ms | ActiveRecord: 0.0ms | Allocations: 153520)
 
 
+Started GET "/" for ::1 at 2024-02-15 16:09:35 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by HomeController#index as HTML
+Redirected to http://localhost:3000/login
+Filter chain halted as :authorize rendered or redirected
+Completed 302 Found in 14ms (ActiveRecord: 0.0ms | Allocations: 2290)
+
+
+Started GET "/login" for ::1 at 2024-02-15 16:09:35 -0500
+Processing by SessionsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering sessions/new.html.erb within layouts/application
+  Rendered sessions/new.html.erb within layouts/application (Duration: 5.0ms | Allocations: 803)
+  Rendered layout layouts/application.html.erb (Duration: 188.1ms | Allocations: 53130)
+Completed 200 OK in 211ms (Views: 197.0ms | ActiveRecord: 0.0ms | Allocations: 56490)
+
+
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35m (74.3ms)[0m  [1m[35mDROP DATABASE IF EXISTS "roommatic_as1234_development"[0m
+  [1m[35m (59.0ms)[0m  [1m[35mDROP DATABASE IF EXISTS "roommatic_as1234_test"[0m
+  [1m[35m (263.7ms)[0m  [1m[35mCREATE DATABASE "roommatic_as1234_development" ENCODING = 'unicode'[0m
+  [1m[35m (109.0ms)[0m  [1m[35mCREATE DATABASE "roommatic_as1234_test" ENCODING = 'unicode'[0m
+  [1m[35mSQL (3.5ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (1.9ms)[0m  [1m[35mDROP TABLE IF EXISTS "apartments" CASCADE[0m
+  [1m[35m (22.1ms)[0m  [1m[35mCREATE TABLE "apartments" ("id" bigserial primary key, "street_address" character varying NOT NULL, "bedrooms" integer, "rent" decimal, "notes" text, "neighborhood_id" bigint NOT NULL, "city_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (6.0ms)[0m  [1m[35mCREATE INDEX "index_apartments_on_city_id" ON "apartments" ("city_id")[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE INDEX "index_apartments_on_neighborhood_id" ON "apartments" ("neighborhood_id")[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "cities" CASCADE[0m
+  [1m[35m (8.4ms)[0m  [1m[35mCREATE TABLE "cities" ("id" bigserial primary key, "name" character varying NOT NULL, "state" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "country" character varying)[0m
+  [1m[35m (1.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "neighborhoods" CASCADE[0m
+  [1m[35m (7.4ms)[0m  [1m[35mCREATE TABLE "neighborhoods" ("id" bigserial primary key, "name" character varying NOT NULL, "city_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_neighborhoods_on_city_id" ON "neighborhoods" ("city_id")[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE[0m
+  [1m[35m (7.8ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying, "password_digest" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (7.7ms)[0m  [1m[35mALTER TABLE "apartments" ADD CONSTRAINT "fk_rails_b50d77c703"
+FOREIGN KEY ("city_id")
+  REFERENCES "cities" ("id")
+[0m
+  [1m[35m (1.7ms)[0m  [1m[35mALTER TABLE "apartments" ADD CONSTRAINT "fk_rails_6395c2e35f"
+FOREIGN KEY ("neighborhood_id")
+  REFERENCES "neighborhoods" ("id")
+[0m
+  [1m[35m (1.4ms)[0m  [1m[35mALTER TABLE "neighborhoods" ADD CONSTRAINT "fk_rails_81a381ff87"
+FOREIGN KEY ("city_id")
+  REFERENCES "cities" ("id")
+[0m
+  [1m[35m (9.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (1.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20240213130832)[0m
+  [1m[35m (1.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20240207025509),
+(20240207004104),
+(20240207001348),
+(20240207000335),
+(20240206235831);[0m
+  [1m[35m (7.5ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (2.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2024-02-15 21:20:06.357651', '2024-02-15 21:20:06.357660') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (1.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '235419f9a60ac74366d63186f41edc476c2f64f8', '2024-02-15 21:20:06.371503', '2024-02-15 21:20:06.371508') RETURNING "key"[0m
+  [1m[35mSQL (1.1ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "apartments" CASCADE[0m
+  [1m[35m (19.7ms)[0m  [1m[35mCREATE TABLE "apartments" ("id" bigserial primary key, "street_address" character varying NOT NULL, "bedrooms" integer, "rent" decimal, "notes" text, "neighborhood_id" bigint NOT NULL, "city_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (2.6ms)[0m  [1m[35mCREATE INDEX "index_apartments_on_city_id" ON "apartments" ("city_id")[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE INDEX "index_apartments_on_neighborhood_id" ON "apartments" ("neighborhood_id")[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "cities" CASCADE[0m
+  [1m[35m (8.4ms)[0m  [1m[35mCREATE TABLE "cities" ("id" bigserial primary key, "name" character varying NOT NULL, "state" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "country" character varying)[0m
+  [1m[35m (0.8ms)[0m  [1m[35mDROP TABLE IF EXISTS "neighborhoods" CASCADE[0m
+  [1m[35m (6.8ms)[0m  [1m[35mCREATE TABLE "neighborhoods" ("id" bigserial primary key, "name" character varying NOT NULL, "city_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE INDEX "index_neighborhoods_on_city_id" ON "neighborhoods" ("city_id")[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE[0m
+  [1m[35m (4.8ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying, "password_digest" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (9.8ms)[0m  [1m[35mALTER TABLE "apartments" ADD CONSTRAINT "fk_rails_b50d77c703"
+FOREIGN KEY ("city_id")
+  REFERENCES "cities" ("id")
+[0m
+  [1m[35m (3.5ms)[0m  [1m[35mALTER TABLE "apartments" ADD CONSTRAINT "fk_rails_6395c2e35f"
+FOREIGN KEY ("neighborhood_id")
+  REFERENCES "neighborhoods" ("id")
+[0m
+  [1m[35m (2.4ms)[0m  [1m[35mALTER TABLE "neighborhoods" ADD CONSTRAINT "fk_rails_81a381ff87"
+FOREIGN KEY ("city_id")
+  REFERENCES "cities" ("id")
+[0m
+  [1m[35m (5.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (1.5ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20240213130832)[0m
+  [1m[35m (1.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20240207025509),
+(20240207004104),
+(20240207001348),
+(20240207000335),
+(20240206235831);[0m
+  [1m[35m (6.9ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (2.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2024-02-15 21:20:06.558323', '2024-02-15 21:20:06.558330') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Update (1.3ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2024-02-15 21:20:06.566454' WHERE "ar_internal_metadata"."key" = 'environment'[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '235419f9a60ac74366d63186f41edc476c2f64f8', '2024-02-15 21:20:06.571979', '2024-02-15 21:20:06.571983') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mCity Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "cities" WHERE "cities"."name" = $1 LIMIT $2[0m  [["name", "New York City"], ["LIMIT", 1]]
+  [1m[36mCity Create (0.7ms)[0m  [1m[32mINSERT INTO "cities" ("name", "state", "created_at", "updated_at", "country") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "New York City"], ["state", "New York"], ["created_at", "2024-02-15 21:20:06.673427"], ["updated_at", "2024-02-15 21:20:06.673427"], ["country", "usa"]]
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mCity Exists? (3.3ms)[0m  [1m[34mSELECT 1 AS one FROM "cities" WHERE "cities"."name" = $1 LIMIT $2[0m  [["name", "Boston"], ["LIMIT", 1]]
+  [1m[36mCity Create (0.2ms)[0m  [1m[32mINSERT INTO "cities" ("name", "state", "created_at", "updated_at", "country") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["name", "Boston"], ["state", "Massachusetts"], ["created_at", "2024-02-15 21:20:06.682085"], ["updated_at", "2024-02-15 21:20:06.682085"], ["country", "usa"]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mNeighborhood Create (2.1ms)[0m  [1m[32mINSERT INTO "neighborhoods" ("name", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "id"[0m  [["name", "Upper East Side"], ["city_id", 1], ["created_at", "2024-02-15 21:20:06.697765"], ["updated_at", "2024-02-15 21:20:06.697765"]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mNeighborhood Create (1.0ms)[0m  [1m[32mINSERT INTO "neighborhoods" ("name", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "id"[0m  [["name", "West Boston"], ["city_id", 2], ["created_at", "2024-02-15 21:20:06.702580"], ["updated_at", "2024-02-15 21:20:06.702580"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mApartment Create (1.9ms)[0m  [1m[32mINSERT INTO "apartments" ("street_address", "bedrooms", "rent", "notes", "neighborhood_id", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["street_address", "Street A"], ["bedrooms", 1], ["rent", "100.99"], ["notes", "MyText short"], ["neighborhood_id", 1], ["city_id", 1], ["created_at", "2024-02-15 21:20:06.721280"], ["updated_at", "2024-02-15 21:20:06.721280"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mApartment Create (1.2ms)[0m  [1m[32mINSERT INTO "apartments" ("street_address", "bedrooms", "rent", "notes", "neighborhood_id", "city_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["street_address", "Street B"], ["bedrooms", 2], ["rent", "200.99"], ["notes", "MyText long"], ["neighborhood_id", 2], ["city_id", 2], ["created_at", "2024-02-15 21:20:06.725696"], ["updated_at", "2024-02-15 21:20:06.725696"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m

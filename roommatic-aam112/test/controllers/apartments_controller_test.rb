@@ -36,7 +36,7 @@ class ApartmentsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update apartment" do
-    patch apartment_url(@apartment), params: { apartment: { bedrooms: 5, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: 300, street_address: 'test another adress' } }
+    patch apartment_url(@apartment), params: { apartment: { bedrooms: 5, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: 300, street_address: 'test another address' } }
     assert_redirected_to apartment_url(@apartment)
   end
 
