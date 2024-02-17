@@ -2,47 +2,48 @@ require "test_helper"
 
 class NeighborhoodsControllerTest < ActionDispatch::IntegrationTest
   setup do
+    @city = cities(:new_york_city) 
     @neighborhood = neighborhoods(:upper_east_side)
   end
 
   test "should get index" do
-    get neighborhoods_url
+    get city_neighborhoods_url(@city)
     assert_response :success
   end
 
   test "should get new" do
-    get new_neighborhood_url
+    get new_city_neighborhood_url(@city)
     assert_response :success
   end
 
   test "should create neighborhood" do
     assert_difference("Neighborhood.count") do
-      post neighborhoods_url, params: { neighborhood: { city_id: @neighborhood.city_id, name: @neighborhood.name } }
+      post city_neighborhoods_url(@city), params: { neighborhood: { city_id: @city.id, name: "New Neighborhood" } }
     end
 
-    assert_redirected_to neighborhood_url(Neighborhood.last)
+    assert_redirected_to city_neighborhood_url(@city, Neighborhood.last)
   end
 
   test "should show neighborhood" do
-    get neighborhood_url(@neighborhood)
+    get city_neighborhood_url(@city, @neighborhood)
     assert_response :success
   end
 
   test "should get edit" do
-    get edit_neighborhood_url(@neighborhood)
+    get edit_city_neighborhood_url(@city, @neighborhood)
     assert_response :success
   end
 
   test "should update neighborhood" do
-    patch neighborhood_url(@neighborhood), params: { neighborhood: { city_id: @neighborhood.city_id, name: @neighborhood.name } }
-    assert_redirected_to neighborhood_url(@neighborhood)
+    patch city_neighborhood_url(@city, @neighborhood), params: { neighborhood: { city_id: @city.id, name: "Updated Name" } }
+    assert_redirected_to city_neighborhood_url(@city, @neighborhood)
   end
 
   test "should destroy neighborhood" do
     assert_difference("Neighborhood.count", -1) do
-      delete neighborhood_url(@neighborhood)
+      delete city_neighborhood_url(@city, @neighborhood)
     end
 
-    assert_redirected_to neighborhoods_url
+    assert_redirected_to city_url(@city)
   end
 end

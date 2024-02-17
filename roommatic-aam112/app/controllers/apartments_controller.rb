@@ -57,6 +57,22 @@ class ApartmentsController < ApplicationController
     end
   end
 
+  def occupy
+    if current_user.update(apartment_id: @apartment.id)
+      redirect_to apartment_path(@apartment), notice: "You have moved in!"
+    else
+      render :show, status: :unprocessable_entity
+    end
+  end
+
+  def vacate
+    if current_user.update(apartment_id: nil)
+      redirect_to apartment_path(@apartment), notice: "You have moved out!"
+    else
+      render :show, status: :unprocessable_entity
+    end
+  end
+  
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_apartment

@@ -3,8 +3,6 @@ require "test_helper"
 class ApartmentsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @apartment = apartments(:apartment_1)
-    @user = users(:one)
-    login_as(@user) # Authenticate a user before each test
   end
 
   test "should get index" do
@@ -36,7 +34,7 @@ class ApartmentsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update apartment" do
-    patch apartment_url(@apartment), params: { apartment: { bedrooms: 5, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: 300, street_address: 'test another address' } }
+    patch apartment_url(@apartment), params: { apartment: { bedrooms: 5, city_id: @apartment.city_id, neighborhood_id: @apartment.neighborhood_id, notes: @apartment.notes, rent: 300, street_address: 'test another adress' } }
     assert_redirected_to apartment_url(@apartment)
   end
 

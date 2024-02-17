@@ -1,8 +1,9 @@
 <div class="mx-auto md:w-2/3 w-full">
   <h1 class="font-bold text-4xl">Editing neighborhood</h1>
 
-  <%= render "form", neighborhood: @neighborhood %>
+  <%= render "form", neighborhood: @neighborhood, city: @city %>
 
-  <%= link_to "Show this neighborhood", @neighborhood, class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
-  <%= link_to "Back to neighborhoods", neighborhoods_path, class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+  <%= link_to "Show this neighborhood", city_neighborhood_path(@city, @neighborhood), class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+  <%= link_to "Back to cities", city_neighborhoods_path(@city), class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+  
 </div>
