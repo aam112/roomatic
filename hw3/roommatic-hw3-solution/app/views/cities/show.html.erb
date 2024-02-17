@@ -1,0 +1,12 @@
+<div class="mx-auto md:w-2/3 w-full flex">
+  <div class="mx-auto">
+
+    <%= render @city %>
+
+    <%= link_to "Edit this city", edit_city_path(@city), class: "button-edit" %>
+    <div class="inline-block ml-2">
+      <%= button_to "Destroy this city", city_path(@city), method: :delete, class: "button-delete" %>
+    </div>
+    <%= link_to "Back to cities", cities_path, class: "button-back" %>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<h1>Edit an apartment</h1>
+<p><a href='/apartments'>Back to List</a></p>
+<form action='/apartments/<%= @apartment.id %>' method='POST'>
+<%= erb :"apartments/_form"%>
+<input type="hidden" name="_method" value="PATCH">
+<input type='submit' value='Edit apartment'>
+</form>
