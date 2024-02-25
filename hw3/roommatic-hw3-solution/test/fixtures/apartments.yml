@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  street_address: MyString
+  bedrooms: 1
+  rent: 9.99
+  notes: MyText
+  neighborhood: one
+  city: one
+
+two:
+  street_address: MyString
+  bedrooms: 1
+  rent: 9.99
+  notes: MyText
+  neighborhood: two
+  city: two

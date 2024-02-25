@@ -1,0 +1,37 @@
+<div id="<%= dom_id apartment %>">
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Street address:</strong>
+    <%= apartment.street_address %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Bedrooms:</strong>
+    <%= apartment.bedrooms %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Rent:</strong>
+    <%= apartment.rent %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Notes:</strong>
+    <%= apartment.notes %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Neighborhood:</strong>
+    <%= apartment.neighborhood.name %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">City:</strong>
+    <%= apartment.city.name %>
+  </p>
+
+  <% if action_name != "show" %>
+    <%= link_to "Show this apartment", apartment, class: "rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+    <%= link_to "Edit this apartment", edit_apartment_path(apartment), class: "rounded-lg py-3 ml-2 px-5 bg-gray-100 inline-block font-medium" %>
+    <hr class="mt-6">
+  <% end %>
+</div>

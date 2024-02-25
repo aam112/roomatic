@@ -11,7 +11,13 @@ Rails.application.routes.draw do
   post 'register' => 'register#create'
 
   resources :users
-  resources :apartments
+  resources :apartments do
+    member do
+      patch 'occupy'
+      patch 'vacate'
+    end
+    resources :apartment_requests, only: [:create, :update, :destroy]
+  end
   resources :cities do
     resources :neighborhoods
   end

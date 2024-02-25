@@ -1,0 +1,12 @@
+<div class="mx-auto md:w-2/3 w-full flex">
+  <div class="mx-auto">
+
+    <%= render @neighborhood %>
+
+    <%= link_to "Edit this neighborhood", edit_neighborhood_path(@neighborhood), class: "button-edit" %>
+    <div class="inline-block ml-2">
+      <%= button_to "Destroy this neighborhood", neighborhood_path(@neighborhood), method: :delete, class: "button-delete" %>
+    </div>
+    <%= link_to "Back to neighborhoods", neighborhoods_path, class: "button-back" %>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div>
+  <% if @my_aparmtent %>
+    <p>Current Residence: <%= @my_aparmtent.street_address %>
+  <% end %>
+  <h2>My Requests</h2>
+  <% @my_requests.each do |request| %>
+    <%= request.apartment.street_address %>: <%= request.status %>
+  <% end %>
+  <h2>Requests to Review</h2>
+  <ul>
+    <% @reviewable_requests.each do |request| %>
+      <li><%= request.user.email %> cleanliness: <%= request.user.profile.cleanliness %></li>
+    <% end %>
+  </ul>
+</div>

@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_16_173310) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_25_201739) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "apartment_requests", force: :cascade do |t|
+    t.bigint "apartment_id", null: false
+    t.bigint "user_id", null: false
+    t.integer "status", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["apartment_id"], name: "index_apartment_requests_on_apartment_id"
+    t.index ["user_id"], name: "index_apartment_requests_on_user_id"
+  end
 
   create_table "apartments", force: :cascade do |t|
     t.string "street_address", null: false
@@ -62,6 +72,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_16_173310) do
     t.index ["apartment_id"], name: "index_users_on_apartment_id"
   end
 
+  add_foreign_key "apartment_requests", "apartments"
+  add_foreign_key "apartment_requests", "users"
   add_foreign_key "apartments", "cities"
   add_foreign_key "apartments", "neighborhoods"
   add_foreign_key "neighborhoods", "cities"

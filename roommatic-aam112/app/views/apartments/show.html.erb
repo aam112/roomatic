@@ -6,10 +6,29 @@
 
     <%= render @apartment %>
 
+    <!-- Apply/Unapply Buttons -->
+    <% if current_user %>
+      <% if @apartment.requested?(current_user) %>
+        <%= button_to "Unapply", apartment_apartment_request_path(@apartment, @apartment.request(current_user)), method: :delete, class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 font-medium" %>
+      <% elsif @apartment.vacant_bedrooms? %>
+        <%= button_to "Apply", apartment_apartment_requests_path(@apartment), method: :post, class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 font-medium" %>
+      <% end %>
+    <% end %>
+
     <%= link_to "Edit this apartment", edit_apartment_path(@apartment), class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
     <div class="inline-block ml-2">
       <%= button_to "Destroy this apartment", apartment_path(@apartment), method: :delete, class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 font-medium" %>
     </div>
     <%= link_to "Back to apartments", apartments_path, class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+
+    <!-- Display Pending Applicants -->
+    <div class="mt-5">
+      <h2 class="text-lg font-semibold mb-2">Pending Applicants:</h2>
+      <% @pending_applications.each do |application| %>
+        <div class="bg-gray-100 p-3 mb-2 rounded-lg">
+          <%= roommate_display(application.applicant.profile) %>
+        </div>
+      <% end %>
+    </div>
   </div>
 </div>

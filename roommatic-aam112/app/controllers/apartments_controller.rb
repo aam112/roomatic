@@ -8,6 +8,8 @@ class ApartmentsController < ApplicationController
 
   # GET /apartments/1 or /apartments/1.json
   def show
+    @apartment = Apartment.find(params[:id])
+    @pending_applications = @apartment.apartment_requests.where(status: :pending).includes(applicant: :profile)
   end
 
   # GET /apartments/new
@@ -82,10 +84,5 @@ class ApartmentsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def apartment_params
       params.require(:apartment).permit(:street_address, :bedrooms, :rent, :notes, :neighborhood_id, :city_id)
-    end
-    
-
-    def city_params
-      params.require(:city).permit(:name, :country) # Add :country to the permitted attributes
     end
 end

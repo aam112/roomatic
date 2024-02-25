@@ -31,4 +31,13 @@ apartment_b = Apartment.create!({
   notes: 'MyText long',
   neighborhood: west_boston,
   city: boston
+
+Resident.create(name: "John Doe", email: "john@example.com")
+Resident.create(name: "Jane Smith", email: "jane@example.com")
+Resident.create(name: "Michael Johnson", email: "michael@example.com")
+
+Applicant.create(name: "Alice Brown", email: "alice@example.com")
+Applicant.create(name: "Bob Wilson", email: "bob@example.com")
+Applicant.create(name: "Emily Davis", email: "emily@example.com")
+
 })

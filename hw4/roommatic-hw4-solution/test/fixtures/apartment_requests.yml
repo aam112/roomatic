@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  apartment: marlborough_apt
+  user: one
+  status: 1
+
+two:
+  apartment: soho_apt
+  user: two
+  status: 1
