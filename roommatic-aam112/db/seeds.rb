@@ -8,7 +8,6 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-
 new_york_city = City.create!({name: 'New York City', state: 'New York', country: 'usa'})
 boston = City.create!({name: 'Boston', state: 'Massachusetts', country:'usa'})
 
@@ -31,13 +30,5 @@ apartment_b = Apartment.create!({
   notes: 'MyText long',
   neighborhood: west_boston,
   city: boston
-
-Resident.create(name: "John Doe", email: "john@example.com")
-Resident.create(name: "Jane Smith", email: "jane@example.com")
-Resident.create(name: "Michael Johnson", email: "michael@example.com")
-
-Applicant.create(name: "Alice Brown", email: "alice@example.com")
-Applicant.create(name: "Bob Wilson", email: "bob@example.com")
-Applicant.create(name: "Emily Davis", email: "emily@example.com")
-
+})
 })

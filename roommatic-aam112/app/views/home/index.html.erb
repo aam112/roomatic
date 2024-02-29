@@ -1,4 +1,51 @@
-<div>
-  <h1 class="font-bold text-4xl">Home#index</h1>
-  <p>Find me in app/views/home/index.html.erb</p>
+<div class="mx-auto md:w-2/3 w-full flex flex-col">
+  <div class="mx-auto">
+    <!-- Notice -->
+    <% if notice.present? %>
+      <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+    <% end %>
+
+    <!-- Current Apartment -->
+    <% if @my_apartment %>
+      <div class="bg-gray-300 p-4 mb-5 rounded-lg">
+        <h2 class="text-2xl font-bold mb-2">Current Residence:</h2>
+        <p>Address: <%= @my_apartment.street_address %></p>
+      </div>
+    <% else %>
+      <p>You currently do not have an apartment.</p>
+    <% end %>
+
+    <!-- Reviewable Requests -->
+    <% if @reviewable_requests.any? %>
+      <div class="bg-gray-200 p-4 mb-5 rounded-lg">
+        <h2 class="text-2xl font-bold mb-2">Requests to review:</h2>
+        <% @reviewable_requests.each do |request| %>
+          <div class="bg-gray-100 p-3 mb-2 rounded-lg">
+            <%= roommate_display(request.applicant.profile) %>
+            <%= button_to("Approve", apartment_apartment_request_path(@my_apartment, request), method: :patch, params: { status: :approved }, class: "mt-2 rounded-lg py-1 px-3 bg-green-600 text-white font-medium") %>
+            <%= button_to("Deny",        
+            apartment_apartment_request_path(@my_apartment, request),  
+            method: :patch,  
+            params: { status: :denied },  
+            class: "button-small bg-red-600 mt-3") %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- My Requests -->
+    <% if @my_requests.any? %>
+      <div class="bg-gray-200 p-4 rounded-lg">
+        <h2 class="text-2xl font-bold mb-2">My Requests:</h2>
+        <% @my_requests.each do |request| %>
+          <div class="bg-gray-100 p-3 mb-2 rounded-lg">
+            Apartment Address: <%= request.apartment.street_address %>
+            <p>Status: <%= request.status.capitalize %></p>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p>You have no pending apartment applications.</p>
+    <% end %>
+  </div>
 </div>

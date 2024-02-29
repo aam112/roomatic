@@ -12,6 +12,5 @@ class ApartmentRequest < ApplicationRecord
 
   def deny
     update(status: :denied)
-    applicant.apartment_requests.where(status: :pending).update_all(status: :denied)
   end
 end

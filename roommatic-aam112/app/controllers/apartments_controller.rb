@@ -69,7 +69,7 @@ class ApartmentsController < ApplicationController
 
   def vacate
     if current_user.update(apartment_id: nil)
-      redirect_to apartment_path(@apartment), notice: "You have moved out!"
+      redirect_to root_path, notice: "You have moved out!"
     else
       render :show, status: :unprocessable_entity
     end

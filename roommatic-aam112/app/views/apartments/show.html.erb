@@ -4,31 +4,60 @@
       <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
     <% end %>
 
-    <%= render @apartment %>
+    <h1 class="text-3xl font-bold"><%= @apartment.street_address %></h1>
+    <h2 class="text-2xl text-blue-500"><%= @apartment.city.name %></h2>
+    <h3 class="text-xl"><%= @apartment.neighborhood.name %></h3>
+    <br/>
+
+    <p>Bedrooms: <%= @apartment.bedrooms %></p>
+    <p>Rent: <%= number_to_currency(@apartment.rent, precision: 0) %></p>
+    <% if @apartment.notes.present? %>
+      <p>Notes: <%= @apartment.notes %></p>
+    <% end %>
+    <br/>
+
+    <!-- Display Residents -->
+    <div class="bg-gray-300 p-4">
+    <% if @apartment.current_resident?(current_user) %>
+        <%= button_to("Move Out", vacate_apartment_path(@apartment), method: :patch, class: "button-small bg-red-600") %>
+      <% end %>
+
+
+      <p>Residents: <%= @apartment.residents.count %></p>
+      <% unless @apartment.unoccupied? %>
+        <ul>
+          <% @apartment.residents.each do |resident| %>
+            <li><%= resident.email %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+    <br/>
 
     <!-- Apply/Unapply Buttons -->
     <% if current_user %>
-      <% if @apartment.requested?(current_user) %>
+      <% if @apartment.request_pending?(current_user) %>
         <%= button_to "Unapply", apartment_apartment_request_path(@apartment, @apartment.request(current_user)), method: :delete, class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 font-medium" %>
       <% elsif @apartment.vacant_bedrooms? %>
         <%= button_to "Apply", apartment_apartment_requests_path(@apartment), method: :post, class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 font-medium" %>
       <% end %>
     <% end %>
 
-    <%= link_to "Edit this apartment", edit_apartment_path(@apartment), class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
-    <div class="inline-block ml-2">
-      <%= button_to "Destroy this apartment", apartment_path(@apartment), method: :delete, class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 font-medium" %>
-    </div>
-    <%= link_to "Back to apartments", apartments_path, class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+    <br/>
 
     <!-- Display Pending Applicants -->
     <div class="mt-5">
-      <h2 class="text-lg font-semibold mb-2">Pending Applicants:</h2>
-      <% @pending_applications.each do |application| %>
-        <div class="bg-gray-100 p-3 mb-2 rounded-lg">
-          <%= roommate_display(application.applicant.profile) %>
-        </div>
-      <% end %>
-    </div>
+    <h2 class="text-lg font-semibold mb-2">Pending Applicants:</h2>
+    <% @pending_applications.each do |application| %>
+      <div class="bg-gray-100 p-4 mb-2 rounded">
+        <strong><%= application.applicant.profile.name %></strong>
+        <span class='text-xs'>
+          (Cleanliness: <strong><%= application.applicant.profile.cleanliness %></strong>)
+        </span><br/>
+        <span class='text-sm'>" <%= application.applicant.profile.biography %> "</span>
+      </div>
+    <% end %>
+  </div>
+  
   </div>
 </div>
