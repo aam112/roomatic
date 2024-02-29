@@ -1,0 +1,194 @@
+# Homework 7 - Elixir Apartments
+
+## Data Modules
+
+We are going to do a little work with some familiar data structures: cities, apartments, and users. Below are modules with structs for City and User. Following these you will create an Apartment module and struct.
+
+```elixir
+defmodule City do
+  defstruct id: nil, name: nil
+end
+```
+
+```elixir
+defmodule User do
+  defstruct id: nil, name: nil, apartment_id: nil
+end
+```
+
+__1. Create an Apartment struct__ In the cell below, build out a very basic Apartment struct. It should have the following attributes and default values: id (nil), city_id (nil), street_address (nil), rent (0), available_bedrooms (1)
+
+```elixir
+defmodule Apartment do
+end
+```
+
+__2. Confirm functional data seeds__ Once your apartment struct is defined, you should be able to evaluate these seeds
+
+```elixir
+boston = %City{id: 1, name: "Boston"}
+nyc = %City{id: 2, name: "New York City"}
+
+back_bay_apt = %Apartment{
+  id: 1,
+  city_id: 1,
+  street_address: "Marlborough",
+  rent: 825,
+  available_bedrooms: 1
+}
+
+newbury_apt = %Apartment{
+  id: 2,
+  city_id: 1,
+  street_address: "Newbury",
+  rent: 3000,
+  available_bedrooms: 3
+}
+
+beacon_apt = %Apartment{
+  id: 3,
+  city_id: 1,
+  street_address: "Beacon",
+  rent: 5000,
+  available_bedrooms: 4
+}
+
+manhattan_apt = %Apartment{
+  id: 4,
+  city_id: 2,
+  street_address: "Broadway",
+  rent: 3000,
+  available_bedrooms: 2
+}
+
+brooklyn_apt = %Apartment{
+  id: 5,
+  city_id: 2,
+  street_address: "Fulton",
+  rent: 2500,
+  available_bedrooms: 0
+}
+
+cities = [boston, nyc]
+apartments = [back_bay_apt, newbury_apt, beacon_apt, manhattan_apt, brooklyn_apt]
+jon = %User{id: 1, name: "Jon", apartment_id: nil}
+ola = %User{id: 2, name: "OLA", apartment_id: nil}
+users = [jon, ola]
+```
+
+**3. Bind Values from a List**
+Let's start slowly. Notice a list of __apartments__ was defined in the data seeds above. Assign the first element of the list to first_apartment and the remainder of the list to other_apartments. After you have written this, add __other_apartments__ on a new line to print out that result
+
+```elixir
+# 3. Bind Values from List
+```
+
+__4. Filter the Apartments__ Enter a one-line __Enum.filter__ function to take the apartments list and only return those that are in Boston
+
+```elixir
+# 4. Filter Apartments
+```
+
+__5. Make a Pipeline from Your Filter__ Take the function you wrote in #4 and rearrange it so it is piped. Your first line of code is just __apartments__. Hit return and type a pipe operator. Now write the rest of the function to perform exactly the same task. You are piping the apartments into the function now.
+
+```elixir
+# 5. Pipeline from Filter
+```
+
+## Apartment Module
+
+__6. Include City filter in Apartment Module__ Create a function in the Apartment module that filters a list of apartments by a city. An example of the function call is below, and this will evaluate properly once you add the function to the Apartment module Note that the function receives two arguments: a list of apartments and a city. It returns a list of apartments
+
+```elixir
+# 6. Include City filter in Apartment Module
+Apartment.apartments_for_city(apartments, boston)
+```
+
+__7. Filter by Rent__ Include another function in the apartments module that takes a list of apartments and a number and returns apartments that have a rent less than or equal to that number. The function below should evaluate properly once you have added the function.
+
+```elixir
+# 7. Filter by Rent
+Apartment.affordable_apartments(apartments, 3500)
+```
+
+__8. Raise the rent__ Write a function in the Apartment module to raise the rent on an apartment. It takes an apartment and a "factor" and returns an apartment with the new rent. (The math is a simple multiply -- to double the rent, the factor is 2.)
+
+```elixir
+# 8. Raise the rent
+Apartment.raise_rent(back_bay_apt, 2)
+```
+
+## User Module
+
+__9. Update the users list__ Write a function in the User module to update a user in a list of users. The function takes a list of users and an individual user. If supplied user is in the list of users (identified by id), replace the "old" user with the "new" user
+
+```elixir
+# 9. Update the users list
+ola = Map.put(ola, :apartment_id, beacon_apt.id)
+User.update(users, ola)
+```
+
+## Landlord Context - Moving In
+
+__10. Build Out a Context__ You have 3 structs: Apartment, User, City. We're now going to create another module which we will refer to as a context. This context is called Landlord. It's purpose is to tie this domain together and provide some functionality across structs. You will add functionality to this file now.
+
+```elixir
+defmodule Landlord do
+end
+```
+
+__11. Move a user into an apartment__ Write a function in the Landlord module above called __move_in__. It takes a list of users, and apartment, and a user. It updates the user's apartment id and returns an updated list of users within an __:ok__ tuple. In other words, the return value will look like: __{:ok, updated_users}__
+
+```elixir
+{:ok, users} = Landlord.move_in(users, newbury_apt, ola)
+users
+```
+
+__12. Add two more move_in functions__ These functions will check for bad move_in states. They should be above you existing move_in function. All the "work" of checking for bad states should occur in the function signature
+
+* If the available_bedrooms in the apartment are 0, return an __:error__ tuple with the message "No beds"
+* If the user's apartment_id == the id of the apartment into which they are being moved, return an __:error__ tuple with the message "#{user.name} already lives there!"
+
+<!-- livebook:{"break_markdown":true} -->
+
+__13. Add a maybe_move_in function to Landlord__ Write a function called maybe_move_in that takes a list of users, an apartment, and a user. It will call the __Landlord.move_in__ function, pattern match on the results, and other return a list of users or an error message. No tuple.
+
+```elixir
+# 13 Success! Should return a list of users with Jon not living in an apartment and OLA in apartment 2.
+Landlord.maybe_move_in(users, newbury_apt, ola)
+```
+
+```elixir
+# 13 Success!  Jon and OLA are roomies
+Landlord.maybe_move_in(users, newbury_apt, jon)
+```
+
+```elixir
+# 13 Error! should return "No beds"
+Landlord.maybe_move_in(users, brooklyn_apt, ola)
+```
+
+```elixir
+# 13 Error! OLA already lives there!
+ola =
+  Enum.filter(users, fn u -> u.id == ola.id end)
+  |> List.first()
+
+Landlord.maybe_move_in(users, newbury_apt, ola)
+```
+
+## Landlord Context - Rent
+
+__14. Caluclate total rent__ Add a funciton in the Landlord module that calculates the total monthly rent for a list of apartments.
+
+```elixir
+# 14 should return 14325
+Landlord.total_monthly_rent(apartments)
+```
+
+__15. Raise and Total all the rents in a city__ Add a function in the Landlord context to raise all the rents in a city by a factor and return the new total monthly rent for that city. __This function should leverage existing functions that you have and user a pipeline to do so.__
+
+```elixir
+# 15 should return 17650
+Landlord.new_total_monthly_rent(apartments, boston, 2)
+```
