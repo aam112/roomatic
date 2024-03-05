@@ -14827,3 +14827,63 @@ Processing by HomeController#index as TURBO_STREAM
 Completed 200 OK in 21ms (Views: 16.8ms | ActiveRecord: 1.6ms | Allocations: 9843)
 
 
+Started GET "/profiles/9" for ::1 at 2024-02-28 21:33:41 -0500
+Processing by ProfilesController#show as HTML
+  Parameters: {"id"=>"9"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:7:in `current_user'
+  [1m[36mProfile Load (0.3ms)[0m  [1m[34mSELECT "profiles".* FROM "profiles" WHERE "profiles"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/profiles_controller.rb:64:in `set_profile'
+  Rendering layout layouts/application.html.erb
+  Rendering profiles/show.html.erb within layouts/application
+  Rendered profiles/_profile.html.erb (Duration: 0.6ms | Allocations: 264)
+  Rendered profiles/show.html.erb within layouts/application (Duration: 3.2ms | Allocations: 853)
+  Rendered layout layouts/application.html.erb (Duration: 45.1ms | Allocations: 24298)
+Completed 200 OK in 75ms (Views: 48.1ms | ActiveRecord: 7.1ms | Allocations: 35905)
+
+
+Started GET "/profiles/9" for ::1 at 2024-02-28 21:33:43 -0500
+Processing by ProfilesController#show as HTML
+  Parameters: {"id"=>"9"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:7:in `current_user'
+  [1m[36mProfile Load (0.3ms)[0m  [1m[34mSELECT "profiles".* FROM "profiles" WHERE "profiles"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/profiles_controller.rb:64:in `set_profile'
+  Rendering layout layouts/application.html.erb
+  Rendering profiles/show.html.erb within layouts/application
+  Rendered profiles/_profile.html.erb (Duration: 0.1ms | Allocations: 18)
+  Rendered profiles/show.html.erb within layouts/application (Duration: 0.8ms | Allocations: 167)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | Allocations: 5922)
+Completed 200 OK in 14ms (Views: 10.2ms | ActiveRecord: 0.5ms | Allocations: 7174)
+
+
+Started GET "/profiles/9" for ::1 at 2024-02-28 21:33:44 -0500
+Processing by ProfilesController#show as HTML
+  Parameters: {"id"=>"9"}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:7:in `current_user'
+  [1m[36mProfile Load (0.3ms)[0m  [1m[34mSELECT "profiles".* FROM "profiles" WHERE "profiles"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/profiles_controller.rb:64:in `set_profile'
+  Rendering layout layouts/application.html.erb
+  Rendering profiles/show.html.erb within layouts/application
+  Rendered profiles/_profile.html.erb (Duration: 0.1ms | Allocations: 18)
+  Rendered profiles/show.html.erb within layouts/application (Duration: 0.6ms | Allocations: 167)
+  Rendered layout layouts/application.html.erb (Duration: 15.1ms | Allocations: 5784)
+Completed 200 OK in 20ms (Views: 15.6ms | ActiveRecord: 0.5ms | Allocations: 7062)
+
+
+Started GET "/profiles/9" for ::1 at 2024-02-28 21:33:46 -0500
+Processing by ProfilesController#show as HTML
+  Parameters: {"id"=>"9"}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:7:in `current_user'
+  [1m[36mProfile Load (0.8ms)[0m  [1m[34mSELECT "profiles".* FROM "profiles" WHERE "profiles"."id" = $1 LIMIT $2[0m  [["id", 9], ["LIMIT", 1]]
+  ↳ app/controllers/profiles_controller.rb:64:in `set_profile'
+  Rendering layout layouts/application.html.erb
+  Rendering profiles/show.html.erb within layouts/application
+  Rendered profiles/_profile.html.erb (Duration: 0.1ms | Allocations: 18)
+  Rendered profiles/show.html.erb within layouts/application (Duration: 0.7ms | Allocations: 167)
+  Rendered layout layouts/application.html.erb (Duration: 11.6ms | Allocations: 5925)
+Completed 200 OK in 19ms (Views: 12.9ms | ActiveRecord: 0.9ms | Allocations: 7202)
+
+
